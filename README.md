@@ -26,7 +26,9 @@ Router figures include every Prism check and failed attempt. "Frontier" here mea
 ## Part 1: The router
 
 ### Routing policy
-The bank's software usually knows what job it is asking for, so it sends a job tag with the request. **Labels, extraction, translation and mood** go to Sarvam 105B. **Summaries, replies, explanations and policy checks** go to GLM 5.3 Flash. If there is no tag, Sarvam Prism rates how hard and risky the request is: simple, confident and low-risk goes to 105B, and everything else goes to Flash. GLM 5.3 is only a backup for when Flash fails. When in doubt the router moves up, because a wrong answer costs a bank more than a few paise.
+The bank's software usually knows what job it is asking for, so it can send a job tag with the request. **Labels, extraction, translation and mood** go to Sarvam 105B. **Summaries, replies, explanations and policy checks** go to GLM 5.3 Flash. If there is no tag, Sarvam Prism rates how hard and risky the request is: simple, confident and low-risk goes to 105B, and everything else goes to Flash. GLM 5.3 is only a backup for when Flash fails. When in doubt the router moves up, because a wrong answer costs a bank more than a few paise.
+
+**My biggest assumption: job tags.** I assume the customer's software says what each request is for. That suits after-call and document work, where each job has its own code. It suits live voice badly, and I did not test live calls. With no tags at all, Prism would check every request, as in my version 1, and the router would cost about Rs 1,502 a month at the brief's volume. That is still 85% below GLM 5.3, but more than using Flash for everything, so I would tell that customer to use Flash. In a pilot, I would first check how many requests can be tagged.
 
 | Model | Job | Input / output, Rs per 1M tokens |
 |---|---|---|
