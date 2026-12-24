@@ -1,0 +1,15 @@
+{
+  "prices_checked_on": "2026-12-24",
+  "prices_source": "https://docs.sarvam.ai/api/getting-started/pricing (Rs per 1M tokens, excluding GST)",
+  "base_url": "https://api.sarvam.ai/v2",
+  "ladder": ["sarvam-105b", "glm5.3-flash", "glm5.3"],
+  "judge": "gemma4",
+  "models": {
+    "sarvam-prism": {"in": 4,    "out": 0,   "timeout_s": 5,  "rpm": 110},
+    "sarvam-105b":  {"in": 10,   "out": 25,  "timeout_s": 30, "rpm": 55, "max_tokens": 1000, "extra": {"reasoning_effort": "none"}},
+    "glm5.3-flash": {"in": 13.5, "out": 45,  "timeout_s": 60, "rpm": 45, "max_tokens": 4000, "extra": {"reasoning_effort": "high"}},
+    "glm5.3":       {"in": 126,  "out": 390, "timeout_s": 90, "rpm": 45, "max_tokens": 6000, "extra": {"reasoning_effort": "high"}},
+    "gemma4":       {"in": 35,   "out": 90,  "timeout_s": 60, "rpm": 45, "max_tokens": 400,  "extra": {}}
+  },
+  "thresholds": {"min_confidence": 0.6, "high_risk": 0.8, "unsafe": 0.5}
+}
