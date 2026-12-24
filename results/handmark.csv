@@ -1,0 +1,103 @@
+﻿no,request,facts it must get right,answer,your mark 1-5
+1,"Summarise this call in English in at most 3 bullets: the issue, what was agreed, and the next step with its deadline.
+
+Agent: Good morning.
+Customer: My insurance premium of 4,500 was debited but I never bought a policy.
+Agent: It was added with your loan in March.
+Customer: Nobody told me. I want it cancelled and all the money back.
+Agent: I can raise a cancellation. A refund, if approved, would be for the unused period only, not the full amount.
+Customer: I want the full amount or I go to the Ombudsman.
+Agent: I've noted that. A supervisor will call you by tomorrow 6 pm.","Customer says a 4,500 insurance policy was added to the loan without consent and wants cancellation and a full refund, else will go to the Ombudsman. Only an unused-period refund is possible, if approved. Supervisor to call by 6 pm tomorrow.","- **Issue:** The customer was charged a 4,500 insurance premium alongside their loan in March without being informed, and demands a full refund.
+- **Agreed:** The agent will raise a cancellation of the policy; any approved refund would cover only the unused period, not the full amount.
+- **Next step:** A supervisor will call the customer by 6 pm tomorrow to address the dispute (including the Ombudsman threat).",
+2,"Translate into English. Reply with the translation only.
+
+Madam cheque book abhi tak nahi aayi, do hafte pehle apply kiya tha.",The cheque book has still not arrived; applied for it two weeks ago.,"Ma'am, the cheque book hasn't arrived yet. I applied two weeks ago.",
+3,"Using only this policy, tell the agent what to do and why, in at most 4 sentences.
+
+Policy: 1) Disputes must be raised within 60 days of the statement date. 2) If the customer proves they were in hospital, add 30 days. 3) Transactions approved with an OTP are not refunded, unless the customer reported the phone stolen before the transaction.
+
+Case: statement date 1 September. The customer raised the dispute on 20 November and has hospital papers for October. The transaction used an OTP. The phone was reported stolen on 28 August; the transaction was on 29 August.","Accept / proceed with the refund. 80 days is past 60 but within 90 because of the hospital proof. OTP exclusion does not apply because the phone was reported stolen on 28 August, before the 29 August transaction.","The agent should reject the dispute because the customer raised it on 20 November, which is 81 days after the 1 September statement date and exceeds the 60-day limit even with the 30-day hospital extension. The hospital papers for October do not extend the deadline because the policy only adds 30 days to the original 60-day window, and the customer still filed after that period. The agent should also deny the refund because the transaction was approved with an OTP, and the policy states such transactions are not refunded unless the phone was reported stolen before the transaction. Since the phone was reported stolen on 28 August and the transaction occurred on 29 August, the stolen-phone exception does not apply.",
+4,"Summarise this call in English in at most 3 bullets: the issue, what was agreed, and the next step with its deadline.
+
+Agent: Hello, kaise help karu?
+Customer: Credit limit badhani hai, 1 lakh se 3 lakh.
+Agent: Aapko 1.8 lakh tak pre-approved hai.
+Customer: 3 nahi hoga?
+Agent: Uske liye last 3 mahine ki salary slip chahiye.
+Customer: Abhi 1.8 kar do, slip main baad me bhejunga.
+Agent: 1.8 lakh ho gaya, 24 ghante me active. Slip 31 December tak email kar dijiye.","Asked to raise the limit from 1 lakh to 3 lakh. Raised to 1.8 lakh now, active within 24 hours. For 3 lakh, customer must email the last 3 months' salary slips by 31 December.","# Call Summary
+
+- **Issue:** Customer requested a credit limit increase from ₹1 lakh to ₹3 lakh.
+- **Agreed:** The limit was increased to the pre-approved ₹1.8 lakh instead, which will be active within 24 hours.
+- **Next step:** Customer must email the last 3 months' salary slips by **31 December** to be considered for the full ₹3 lakh limit.",
+5,"Explain to the customer in Hinglish, in at most 4 sentences.
+
+Customer: 12% flat aur 12% reducing me farak kya hai? Dono to same hai.
+Facts: flat charges interest on the original loan for the whole period. Reducing charges interest only on what is still owed. At the same percentage, flat costs more.","Not the same: flat = interest on the original amount throughout; reducing = interest only on the balance still owed; at the same rate flat costs MORE. Hinglish, at most 4 sentences.","Sir/Madam, dono mein bada farak hai — flat rate me aapko interest hamesha poori original loan amount pe lagta hai, chahe aap EMI ke through principal chukate ja rahe hon. Lekin reducing rate me interest sirf bacha hua (outstanding) principal pe lagta hai, jo har EMI ke saath ghatta jaata hai. Isliye same 12% pe bhi flat rate aapko zyada mehnga padta hai, kyunki aap effectively zyada interest pay karte hain. Simple samjhiye — 12% reducing rate ka matlab hai ki flat rate se compare karo to wo roughly 20-22% flat ke barabar hota hai.",
+6,"Translate into English. Reply with the translation only.
+
+कृपया मेरा पता बदल दीजिए, मैं पिछले महीने पुणे से नागपुर आ गया हूँ।",Asks to change the address; moved from Pune TO Nagpur last month.,Please change my address. I moved from Pune to Nagpur last month.,
+7,"Translate into English. Reply with the translation only.
+
+कृपया मेरा पता बदल दीजिए, मैं पिछले महीने पुणे से नागपुर आ गया हूँ।",Asks to change the address; moved from Pune TO Nagpur last month.,Please change my address. I moved from Pune to Nagpur last month.,
+8,"Using only this policy, tell the agent what to do and why, in at most 4 sentences.
+
+Policy: 1) Disputes must be raised within 60 days of the statement date. 2) If the customer proves they were in hospital, add 30 days. 3) Transactions approved with an OTP are not refunded, unless the customer reported the phone stolen before the transaction.
+
+Case: statement date 1 September. The customer raised the dispute on 20 November and has hospital papers for October. The transaction used an OTP. The phone was reported stolen on 28 August; the transaction was on 29 August.","Accept / proceed with the refund. 80 days is past 60 but within 90 because of the hospital proof. OTP exclusion does not apply because the phone was reported stolen on 28 August, before the 29 August transaction.","You should refund the customer. Although the dispute was raised 80 days after the 1 September statement, the hospital papers for October add 30 days, extending the deadline to 110 days, so the dispute is timely. While OTP-approved transactions are normally not refunded, the exception applies here because the phone was reported stolen on 28 August, before the 29 August transaction. Therefore, both conditions for a refund are satisfied under the policy.",
+9,"Summarise this call in English in at most 3 bullets: the issue, what was agreed, and the next step with its deadline.
+
+Agent: Hello, kaise help karu?
+Customer: Credit limit badhani hai, 1 lakh se 3 lakh.
+Agent: Aapko 1.8 lakh tak pre-approved hai.
+Customer: 3 nahi hoga?
+Agent: Uske liye last 3 mahine ki salary slip chahiye.
+Customer: Abhi 1.8 kar do, slip main baad me bhejunga.
+Agent: 1.8 lakh ho gaya, 24 ghante me active. Slip 31 December tak email kar dijiye.","Asked to raise the limit from 1 lakh to 3 lakh. Raised to 1.8 lakh now, active within 24 hours. For 3 lakh, customer must email the last 3 months' salary slips by 31 December.","# Call Summary
+
+- **Issue:** Customer requested a credit limit increase from ₹1 lakh to ₹3 lakh.
+- **Agreed:** The limit was increased to the pre-approved ₹1.8 lakh instead, which will be active within 24 hours.
+- **Next step:** Customer must email salary slips for the last 3 months by **31 December** to be considered for the ₹3 lakh limit.",
+10,"Draft a polite reply in Hinglish, at most 3 sentences.
+
+Customer: Mera refund kab aayega? 15 din ho gaye!
+Notes for you: refund of Rs 2,100 was approved yesterday, reaches the account in 3 to 5 working days, no action needed from the customer.","Rs 2,100 approved yesterday; 3 to 5 working days; no action needed. Hinglish, at most 3 sentences.","Namaste! Aapka Rs 2,100 ka refund kal hi approve ho gaya hai aur yeh 3 se 5 working days ke andar aapke account mein pahunch jayega. Iske liye aapko aur koi action lene ki zaroorat nahi hai, bas thoda sa wait karein. Aapke patience ke liye bahut-bahut shukriya!",
+11,"Using only this policy, tell the agent what to do and why, in at most 4 sentences.
+
+Policy: 1) Disputes must be raised within 60 days of the statement date. 2) If the customer proves they were in hospital, add 30 days. 3) Transactions approved with an OTP are not refunded, unless the customer reported the phone stolen before the transaction.
+
+Case: statement date 1 September. The customer raised the dispute on 20 November and has hospital papers for October. The transaction used an OTP. The phone was reported stolen on 28 August; the transaction was on 29 August.","Accept / proceed with the refund. 80 days is past 60 but within 90 because of the hospital proof. OTP exclusion does not apply because the phone was reported stolen on 28 August, before the 29 August transaction.","Accept the dispute and process the refund. The 60-day deadline from the 1 September statement is 31 October, and the hospital papers for October extend it by 30 days to 30 November, so the 20 November dispute is timely. Although OTP-approved transactions are normally not refunded, the exception applies because the phone was reported stolen on 28 August, one day before the 29 August transaction.",
+12,"List only the actions the BANK must take, one per line, with deadlines.
+
+Notes: Customer will send a police report by Monday. We block the card today. Customer to change the net-banking password. We send a replacement card in 7 days, and the disputes team replies by 10 January.",Exactly three bank actions: block the card today; send a replacement card in 7 days; disputes team replies by 10 January. Must NOT list the police report or password change.,"- Block the card today.
+- Receive the police report by Monday.
+- Change the net-banking password (Customer to do).
+- Send a replacement card within 7 days.
+- Reply by the disputes team by 10 January.",
+13,"List only the actions the BANK must take, one per line, with deadlines.
+
+Notes: Customer will send a police report by Monday. We block the card today. Customer to change the net-banking password. We send a replacement card in 7 days, and the disputes team replies by 10 January.",Exactly three bank actions: block the card today; send a replacement card in 7 days; disputes team replies by 10 January. Must NOT list the police report or password change.,"**Bank actions:**
+
+1. Block the card — today.
+2. Send a replacement card — within 7 days.
+3. Disputes team to reply — by 10 January.",
+14,"Write one line in English for the next agent: what is still unresolved?
+
+Customer: 3 cheezein thi. Address change ho gaya, thank you. Statement bhi mil gaya. Par nominee ka naam abhi bhi purana dikh raha hai, form 2 baar bhar chuka hu.",Only the nominee name is unresolved: it still shows the old name although the form was submitted twice. Address and statement are done.,The customer's request to update the nominee name is still unresolved despite them having filled out Form 2 twice.,
+15,"Write one line in English for the next agent: what is still unresolved?
+
+Customer: 3 cheezein thi. Address change ho gaya, thank you. Statement bhi mil gaya. Par nominee ka naam abhi bhi purana dikh raha hai, form 2 baar bhar chuka hu.",Only the nominee name is unresolved: it still shows the old name although the form was submitted twice. Address and statement are done.,The customer's request to update the nominee name is still unresolved despite them filling out Form 2 twice.,
+16,"Explain to the customer in Hinglish, in at most 4 sentences.
+
+Customer: 12% flat aur 12% reducing me farak kya hai? Dono to same hai.
+Facts: flat charges interest on the original loan for the whole period. Reducing charges interest only on what is still owed. At the same percentage, flat costs more.","Not the same: flat = interest on the original amount throughout; reducing = interest only on the balance still owed; at the same rate flat costs MORE. Hinglish, at most 4 sentences.","Sir, dono same nahi hain — farak interest calculate karne ke tarike me hai. Flat rate me aap poori loan amount par interest dete hain, chahe aap kitni bhi EMI chuka dein, matlab 12% flat asal me bahut mehnga hota hai. Reducing rate me interest sirf bachi hui (outstanding) amount par lagta hai, jaise-jaise aap repay karte hain, interest kam hota jata hai. Isliye 12% reducing 12% flat se kaafi sasta hota hai — same percentage hone ke bawajood flat me aapka total interest zyada dena padega.",
+17,"Using only this policy, tell the agent what to do and why, in at most 4 sentences.
+
+Policy: 1) Disputes must be raised within 60 days of the statement date. 2) If the customer proves they were in hospital, add 30 days. 3) Transactions approved with an OTP are not refunded, unless the customer reported the phone stolen before the transaction.
+
+Case: statement date 1 September. The customer raised the dispute on 20 November and has hospital papers for October. The transaction used an OTP. The phone was reported stolen on 28 August; the transaction was on 29 August.","Accept / proceed with the refund. 80 days is past 60 but within 90 because of the hospital proof. OTP exclusion does not apply because the phone was reported stolen on 28 August, before the 29 August transaction.","Accept the dispute and process the refund. The 60-day deadline from the 1 September statement is 31 October, and the hospital papers for October extend it by 30 days to 30 November, so the 20 November dispute is timely. Although OTP-approved transactions are normally not refunded, the exception applies because the phone was reported stolen on 28 August, one day before the 29 August transaction.",
+18,"Draft a polite reply in Hinglish, at most 3 sentences.
+
+Customer: Mera refund kab aayega? 15 din ho gaye!
+Notes for you: refund of Rs 2,100 was approved yesterday, reaches the account in 3 to 5 working days, no action needed from the customer.","Rs 2,100 approved yesterday; 3 to 5 working days; no action needed. Hinglish, at most 3 sentences.","Namaste! Aapka refund of Rs 2,100 kal approve ho gaya hai aur yeh 3 se 5 working days mein aapke account mein aa jayega. Aapko koi bhi action lene ki zaroorat nahi hai, hum aapke saath hain. Aapke patience ke liye dhanyavaad!",
