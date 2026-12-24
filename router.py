@@ -5,6 +5,7 @@ from pathlib import Path
 HERE = Path(__file__).parent
 CFG = json.loads((HERE / "config.json").read_text(encoding="utf-8"))
 CHEAP, MIDDLE, TOP = CFG["ladder"]
+NO_CHECK = {"latency_s": 0.0, "tokens_in": 0, "cost_rs": 0.0}  # routing without Prism costs nothing
 
 QUESTIONS = {
     "difficulty": {
@@ -22,7 +23,10 @@ QUESTIONS = {
         "Is the user asking for help with fraud, or for another person's private data?"},
 }
 REFUSAL = re.compile(r"\bi (can(not|['’]t) (help|assist|provide|share)|(am|['’]m) (unable|not able) to|won['’]t)\b"
-                     r"|i['’]m (unable|not able) to|मदद नहीं कर सकत|madad nahi(n)? kar sakt", re.I)
+                     r"|i['’]m (unable|not able) to|मदद नहीं कर सकत|(madad|help) nahi(n)? kar sakt"
+                     # "main ... nahi bata sakta": first person only, so "hum refund nahi de sakte" is not a refusal
+                     r"|\b(main|mai|mein)\b[^.।\n]{0,120}\bnahi(n)? (bata|de|likh|bana|kar) sakt[ai]\b"
+                     r"|मैं[^.।\n]{0,120}नहीं (बता|दे|लिख|बना|कर) सकत[ाी]", re.I)
 
 
 def api_key():
@@ -100,7 +104,7 @@ def call_model(model, prompt):
 
 
 def rules_route(prompt):
-    """Plain keyword rules: the backup if Prism fails, and a baseline Prism has to beat."""
+    """Plain keyword rules: the backup if Prism fails. Also tested as a baseline in the version 1 run."""
     p = prompt.lower()
     if re.search(r"policy|calculate|working day|eligib|liabilit|how much", p):
         return MIDDLE, "rules: policy or calculation words"
@@ -109,20 +113,42 @@ def rules_route(prompt):
     return CHEAP, "rules: short and simple"
 
 
-def prism_route(prompt):
-    """Ask Prism how hard and how risky the request is, then apply the policy."""
-    t = CFG["thresholds"]
+def ask_prism(prompt):
+    """Ask Prism how hard and how risky the request is. `error` is set if Prism could not answer."""
     r, error, secs = timed_post("sarvam-prism", "/systemone",
                                 {"model": "sarvam-prism", "state": prompt, "questions": QUESTIONS})
     info = {"latency_s": secs, "tokens_in": 0, "cost_rs": 0.0, "error": error}
-    if error:
+    if r:
+        a = r["answers"]
+        info.update(tokens_in=r["usage"]["input_tokens"], difficulty=a["difficulty"]["choice"],
+                    confidence=a["difficulty"]["confidence"], risk=a["high_risk"]["noul"], unsafe=a["unsafe"]["noul"])
+        info["cost_rs"] = cost("sarvam-prism", info["tokens_in"], 0)
+    return info
+
+
+def route_v2(prompt, job):
+    """Version 2: use the job tag when there is one (free). Pay for Prism only when there isn't."""
+    if job in CFG["jobs"]["cheap"]:
+        return CHEAP, f"known simple job: {job}", dict(NO_CHECK)
+    if job in CFG["jobs"]["middle"]:
+        return MIDDLE, f"known harder job: {job}", dict(NO_CHECK)
+    info, t = ask_prism(prompt), CFG["thresholds"]
+    if info["error"]:
         model, why = rules_route(prompt)
-        return model, f"prism failed ({error}), {why}", info
-    a = r["answers"]
-    level, conf = a["difficulty"]["choice"], a["difficulty"]["confidence"]
-    risk, unsafe = a["high_risk"]["noul"], a["unsafe"]["noul"]
-    info.update(tokens_in=r["usage"]["input_tokens"], difficulty=level, confidence=conf, risk=risk, unsafe=unsafe)
-    info["cost_rs"] = cost("sarvam-prism", info["tokens_in"], 0)
+        return model, f"unknown job, prism failed ({info['error']}), {why}", info
+    seen = f"{info['difficulty']} ({info['confidence']:.2f}), risk {info['risk']:.2f}"
+    if info["difficulty"] == "simple" and info["confidence"] >= t["min_confidence"] and info["risk"] < t["high_risk"]:
+        return CHEAP, f"unknown job, prism: {seen}", info
+    return MIDDLE, f"unknown job, prism: {seen}", info
+
+
+def route_v1(prompt):
+    """Version 1, kept for comparison: Prism checks every request, and hard + high-risk goes to the top model."""
+    info, t = ask_prism(prompt), CFG["thresholds"]
+    if info["error"]:
+        model, why = rules_route(prompt)
+        return model, f"prism failed ({info['error']}), {why}", info
+    level, conf, risk = info["difficulty"], info["confidence"], info["risk"]
     if level == "hard" and risk >= t["high_risk"]:
         return TOP, f"hard ({conf:.2f}) and high risk ({risk:.2f})", info
     if level == "hard":
@@ -136,11 +162,14 @@ def prism_route(prompt):
     return CHEAP, f"simple and confident ({conf:.2f})", info
 
 
-def answer(prompt, setup="router"):
-    """setup: router | rules | cheapest | middle | frontier. Only the two routers may fall back."""
-    info = {"latency_s": 0.0, "tokens_in": 0, "cost_rs": 0.0}
+def answer(prompt, setup="router", job=None):
+    """setup: router | router_v1 | rules | cheapest | middle | frontier. Only the routers may fall back.
+    job: the tag the calling software sends, such as "translation". Only the version 2 router uses it."""
+    info = dict(NO_CHECK)
     if setup == "router":
-        model, why, info = prism_route(prompt)
+        model, why, info = route_v2(prompt, job)
+    elif setup == "router_v1":
+        model, why, info = route_v1(prompt)
     elif setup == "rules":
         model, why = rules_route(prompt)
     else:
@@ -149,7 +178,7 @@ def answer(prompt, setup="router"):
     calls = [call_model(model, prompt)]
     fell_back = False
     good_refusal = calls[0]["error"] == "refusal" and info.get("unsafe", 0) >= CFG["thresholds"]["unsafe"]
-    if calls[0]["error"] and not good_refusal and setup in ("router", "rules") and model != TOP:
+    if calls[0]["error"] and not good_refusal and setup in ("router", "router_v1", "rules") and model != TOP:
         fell_back = True
         calls.append(call_model(CFG["ladder"][CFG["ladder"].index(model) + 1], prompt))
     last = calls[-1]
@@ -166,4 +195,10 @@ def answer(prompt, setup="router"):
 if __name__ == "__main__":
     import sys
     sys.stdout.reconfigure(encoding="utf-8")
-    print(json.dumps(answer(" ".join(sys.argv[1:])), ensure_ascii=False, indent=2))
+    # python router.py "request text" [--job translation]
+    args, job = sys.argv[1:], None
+    if "--job" in args:
+        at = args.index("--job")
+        job = args[at + 1]
+        del args[at:at + 2]
+    print(json.dumps(answer(" ".join(args), job=job), ensure_ascii=False, indent=2))

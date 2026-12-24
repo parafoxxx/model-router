@@ -1,11 +1,13 @@
 """Part 2: monthly bill for 50M input + 10M output tokens, using the split measured in a held-out run.
-  python economics.py results/heldout_XXXX.jsonl"""
+  python economics.py results/heldout_v2_XXXX.jsonl [router_v1]
+In the first run's log (heldout_...), "router" means version 1."""
 import json, sys
 from router import CFG, CHEAP, MIDDLE, TOP
 
 IN_M, OUT_M = 50, 10
 rows = [json.loads(l) for l in open(sys.argv[1], encoding="utf-8")]
-rows = [r for r in rows if r["setup"] == "router"]
+NAME = sys.argv[2] if len(sys.argv) > 2 else "router"
+rows = [r for r in rows if r["setup"] == NAME]
 calls = [c for r in rows for c in r["calls"]]  # includes failed first attempts
 used_in = sum(c["tokens_in"] for r in rows for c in r["calls"][-1:])  # tokens of the answer the customer got
 used_out = sum(c["tokens_out"] for r in rows for c in r["calls"][-1:])
@@ -24,7 +26,7 @@ def monthly(cheap_multiplier=1.0):
 
 flat, routed, prism = monthly()
 print("| Setup | Rs a month |\n|---|---|")
-print(f"| Always cheapest ({CHEAP}) | {flat[CHEAP]:,.0f} |\n| Always frontier ({TOP}) | {flat[TOP]:,.0f} |")
+print(f"| Always cheapest ({CHEAP}) | {flat[CHEAP]:,.0f} |\n| Always middle ({MIDDLE}) | {flat[MIDDLE]:,.0f} |\n| Always frontier ({TOP}) | {flat[TOP]:,.0f} |")
 print(f"| Router (including Rs {prism:,.0f} for Prism) | {routed:,.0f} |\n| **Saved against frontier** | **{1 - routed / flat[TOP]:.1%}** |")
 print("\nMeasured token share (input / output): " + ", ".join(f"{m} {i:.0%} / {o:.0%}" for m, (i, o) in share.items()))
 print(f"Prism reads {prism_ratio:.2f} tokens per input token (it is higher when prompts are short).")

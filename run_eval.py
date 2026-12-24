@@ -1,12 +1,12 @@
 """Run the test prompts through every setup, log each request, and write a summary table.
   python run_eval.py --split tuning --limit 3     small smoke test
-  python run_eval.py --split heldout --runs 3     final numbers"""
+  python run_eval.py --split heldout_v2 --runs 3 --setups cheapest middle frontier router_v1 router     final numbers"""
 import argparse, json, math, random, statistics as st, time
 from concurrent.futures import ThreadPoolExecutor
 from router import HERE, answer, api_key
 from judge import score
 
-SETUPS = ["cheapest", "middle", "frontier", "rules", "router"]
+SETUPS = ["cheapest", "middle", "frontier", "rules", "router_v1", "router"]
 
 def p95(xs):
     return sorted(xs)[math.ceil(0.95 * len(xs)) - 1]  # nearest-rank
@@ -22,18 +22,21 @@ def summarise(rows, runs):
         lines.append(f"| {s} | {len(r)} | {1000 * st.mean(x['cost_rs'] for x in r):.2f} | {p95(lat):.2f} | {st.median(lat):.2f} "
                      f"| {mean([x['quality'] for x in q])} | {mean([x['quality'] for x in q if x['level'] == 'hard'])} "
                      f"| {sum(x['fallback'] for x in r)} | {sum(bool(x['error']) and not x['quality'] for x in r)} | {len(r) - len(q)} |")
-    routed = [x for x in rows if x["setup"] == "router"]
-    if routed:
-        lines += ["", f"Router overhead: median {st.median(x['router']['latency_s'] for x in routed):.3f}s, "
-                  f"p95 {p95([x['router']['latency_s'] for x in routed]):.3f}s, "
-                  f"{sum(x['router']['cost_rs'] for x in routed) / sum(x['cost_rs'] for x in routed):.1%} of the router's total cost."]
+    lines.append("")
+    for s in ("router_v1", "router"):
+        routed = [x for x in rows if x["setup"] == s]
+        if routed:
+            checked = [x for x in routed if x["router"]["latency_s"] > 0]
+            lines.append(f"{s}: Prism checked {len(checked)} of {len(routed)} requests"
+                         + (f" (median {st.median(x['router']['latency_s'] for x in checked):.3f}s each)" if checked else "")
+                         + f" and was {sum(x['router']['cost_rs'] for x in routed) / sum(x['cost_rs'] for x in routed):.1%} of the total cost.  ")
     lines += [f"Judge cost (not in the table): Rs {sum(x['judge_cost_rs'] for x in rows):.2f}. Runs: {runs}. "
               "p95 on this few prompts is indicative only."]
     return "\n".join(lines)
 
 def main():
     a = argparse.ArgumentParser()
-    a.add_argument("--split", choices=["tuning", "stress", "heldout"], required=True)
+    a.add_argument("--split", choices=["tuning", "stress", "heldout", "heldout_v2"], required=True)
     a.add_argument("--limit", type=int)
     a.add_argument("--runs", type=int, default=1)
     a.add_argument("--setups", nargs="+", choices=SETUPS, default=SETUPS)
@@ -50,7 +53,7 @@ def main():
     log = (HERE / f"results/{name}.jsonl").open("w", encoding="utf-8")
     def one(job):
         run, item, setup = job
-        r = answer(item["prompt"], setup)
+        r = answer(item["prompt"], setup, item.get("job", item["task"]))
         q, note, jc = score(item, r)
         return {"run": run, "id": item["id"], "level": item["level"], "lang": item["lang"], "task": item["task"],
                 **r, "quality": q, "quality_note": note, "judge_cost_rs": jc}

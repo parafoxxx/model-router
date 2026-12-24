@@ -1,12 +1,12 @@
 """Check the AI judge against a person.
-  python handmark.py make results/heldout_XXXX.jsonl   writes handmark.csv (no model names, no judge scores)
+  python handmark.py make results/heldout_v2_XXXX.jsonl   writes handmark.csv (no model names, no judge scores)
   python handmark.py check                             compares your marks with the judge's"""
 import csv, json, random, sys
 from router import HERE
 
 SHEET, KEY = HERE / "results/handmark.csv", HERE / "results/handmark_key.json"
 if sys.argv[1] == "make":
-    items = {i["id"]: i for i in map(json.loads, (HERE / "data/heldout.jsonl").read_text(encoding="utf-8").splitlines())}
+    items = {i["id"]: i for f in ("heldout", "heldout_v2") for i in map(json.loads, (HERE / f"data/{f}.jsonl").read_text(encoding="utf-8").splitlines())}
     rows = [json.loads(l) for l in open(sys.argv[2], encoding="utf-8")]
     rows = [r for r in rows if r["run"] == 1 and items[r["id"]]["check"] == "judge" and r["quality"] is not None]
     rng = random.Random(7); rng.shuffle(rows)
