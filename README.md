@@ -151,7 +151,9 @@ A customer sending 50 million input and 10 million output tokens a month:
 
 **1. Pricing for a ₹2 crore a year BFSI account**
 
-A platform subscription with a committed usage allowance: a fixed fee for the router, reporting and support, plus a prepaid pool of tokens with an agreed rate beyond it. Procurement gets one predictable number. We stop losing revenue each time routing works. Pass-through plus margin punishes us for saving the customer money, and Ramp has said it will add no token markup from January 2027, so a markup is hard to defend. A blended rate leaves us exposed if the traffic turns harder. Outcome pricing invites arguments over what caused the outcome. The risk I accept is sizing the pool wrongly, so I would reset it after the first quarter.
+A platform subscription: a fixed yearly fee with a pool of usage included. **For the bank,** that is one predictable bill, which is easier to budget and approve. **For us,** it means our own router doesn't cut our income. With pass-through plus margin, we earn less every time routing works. It also fits what ₹2 crore really buys. Through my router, even 10 lakh call summaries a month would use only about ₹4 lakh of tokens a year.* The rest is private deployment, audit reports and support. A blended rate leaves us exposed if traffic gets harder, and outcome pricing invites arguments over cause. My risk is sizing the pool wrongly, so I would review it after one quarter.
+
+*\* My assumption: 1,500 input and 300 output tokens per call, at the router's Part 2 cost. On GLM 5.3 it would be about ₹37 lakh.*
 
 **2. Routing shrinks the tokens we bill. Build it anyway?**
 
