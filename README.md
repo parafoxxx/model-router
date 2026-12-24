@@ -4,84 +4,97 @@ Take-home assignment for Sarvam's GTM & Strategy team. By Mukund, December 2026.
 
 ## The short version
 
-- **The router cuts the bill by 78% against sending everything to the top model**, from Rs 10,200 to Rs 2,232 a month at the brief's volume.
-- **But one mid-priced model beat it.** Always using GLM 5.3 Flash was cheaper, faster and scored slightly higher in my test.
-- **Why:** routing pays only when the price gap between models is much bigger than the cost of checking each request. Between Sarvam 105B and Flash, it isn't.
-- **So I would sell this honestly:** first use the test to move a customer off the top model. Then charge for the control around it: proof, fallback, an audit trail and freedom to switch models. I would not sell it as a cheaper bill than Flash.
+- **At the brief's volume, my router cuts the bill by 89%** against sending everything to the top model: Rs 1,129 a month instead of Rs 10,200.
+- **It also costs 15% less per request than the best single model** I tested, GLM 5.3 Flash, with no measurable loss in quality or p95 latency. On the brief's fixed monthly token count, the two cost about the same.
+- **My first router lost to that single model.** It paid to check every request. The second uses the job type the bank's software already knows, and pays for a check only when it doesn't.
+- **What I would tell a customer:** most of the saving comes from proving you don't need the top model. The router keeps that saving safe with fallback, an audit trail and freedom to switch. It adds a smaller saving of its own.
 
-| Setup (40 held-out prompts x 3 runs) | Cost per 1,000 requests | p95 latency | Quality | Quality, hard prompts |
+| Setup (40 new prompts x 3 runs) | Cost per 1,000 requests | p95 latency | Quality | Quality, hard prompts |
 |---|---|---|---|---|
-| Always cheapest: Sarvam 105B | Rs 1.91 | 0.99s | 83.8% | 25.0% |
-| **Always frontier: GLM 5.3** | Rs 40.86 | 2.57s | 97.7% | 100% |
-| **My router** | **Rs 6.30** | **1.34s** | **95.8%** | **94.4%** |
-| *Extra check:* always GLM 5.3 Flash | Rs 4.54 | 1.17s | 98.5% | 100% |
-| *Extra check:* keyword rules, no Prism | Rs 3.40 | 1.15s | 94.4% | 94.4% |
+| Always cheapest: Sarvam 105B | Rs 2.37 | 0.92s | 88.5% | 66.7% |
+| Always frontier: GLM 5.3 | Rs 103.92 (46.09*) | 3.37s | 95.0% (97.4%*) | 69.4% |
+| **My router (version 2)** | **Rs 4.23** | **1.28s** | **96.9%** | **100%** |
+| *Extra check:* always GLM 5.3 Flash | Rs 4.96 | 1.24s | 95.6% | 94.4% |
+| *Extra check:* my router, version 1 | Rs 5.10 | 1.41s | 96.9% | 100% |
 
-Router figures include Prism's cost and time. "Frontier" here means GLM 5.3, the most expensive model I tested on Sarvam's serverless platform, not an outside model.
+*\* Without one prompt where GLM 5.3 gave the right answer, then repeated a single character until it hit the length limit, in all three runs. I use the lower cost when I compare per request.*
+
+Router figures include every Prism check and failed attempt. "Frontier" here means GLM 5.3, the most expensive model I tested on Sarvam's serverless platform, not an outside model.
 
 ---
 
 ## Part 1: The router
 
 ### Routing policy
-Every request first goes to Sarvam Prism, which rates its difficulty and risk. **Simple** requests go to Sarvam 105B. **Medium** or **hard** requests, and anything Prism is unsure about, go to GLM 5.3 Flash. Only requests that are both **hard and high-risk**, such as deciding fraud liability, go to GLM 5.3. When in doubt, the router moves up, because a wrong answer costs a bank more than a few paise.
+The bank's software usually knows what job it is asking for, so it sends a job tag with the request. **Labels, extraction, translation and mood** go to Sarvam 105B. **Summaries, replies, explanations and policy checks** go to GLM 5.3 Flash. If there is no tag, Sarvam Prism rates how hard and risky the request is: simple, confident and low-risk goes to 105B, and everything else goes to Flash. GLM 5.3 is only a backup for when Flash fails. When in doubt the router moves up, because a wrong answer costs a bank more than a few paise.
 
 | Model | Job | Input / output, Rs per 1M tokens |
 |---|---|---|
-| Sarvam Prism | Rates each request | 4 / 0 |
-| Sarvam 105B (thinking off) | Labels, extraction, short translation | 10 / 25 |
-| GLM 5.3 Flash | Summaries, replies, policy sums | 13.5 / 45 |
-| GLM 5.3 | Hard and high-risk only | 126 / 390 |
+| Sarvam 105B (thinking off) | Known simple jobs | 10 / 25 |
+| GLM 5.3 Flash | Known harder jobs, and anything unclear | 13.5 / 45 |
+| GLM 5.3 | Backup if Flash fails | 126 / 390 |
+| Sarvam Prism | Rates requests with no job tag | 4 / 0 |
 | Gemma 4 | Marks answers, never writes them | 35 / 90 |
 
-Prices: [Sarvam's pricing page](https://docs.sarvam.ai/api/getting-started/pricing), 24 December 2026, excluding GST.
+Prices: [Sarvam's pricing page](https://docs.sarvam.ai/api/getting-started/pricing), 24 December 2026, excluding GST. The job list and prices sit in [`config.json`](config.json), so a customer can change either without touching code.
 
 ### When something goes wrong
 - **Timeout, error, empty or cut-off answer:** try the next model up once. If that fails too, return an error and flag it for a person.
 - **Refusal:** treated the same way, unless Prism also thinks the request is unsafe. Then the refusal stands. We don't shop around for a model willing to help with fraud.
 - **Prism fails:** simple keyword rules choose the model, so the router never blocks a request.
 
-No router request needed a fallback in the final run, so I tested these paths with simulated failures (`python test_router.py`). A timed-out call returns no token count, so its cost would be logged as zero.
+In the final run a fallback fired on one prompt, and it was a false alarm: my refusal check misread "I won't pay the next installment", a correct translation. I tested real failures with simulated replies (`python test_router.py`). A timed-out call returns no token count, so its cost would be logged as zero.
 
 ### What gets logged
 One real entry, shortened. Full logs are in [`results/`](results/).
 
 ```json
-{"id": "h36", "route": "glm5.3", "reason": "hard (0.80) and high risk (0.96)", "text": "ZERO",
- "tokens_in": 104, "tokens_out": 49, "cost_rs": 0.033262, "latency_s": 1.299, "quality": 1.0,
- "fallback": false, "router": {"latency_s": 0.153, "tokens_in": 262, "cost_rs": 0.001048}}
+{"id": "n38", "route": "glm5.3-flash", "reason": "unknown job, prism: hard (0.84), risk 0.05",
+ "tokens_in": 156, "tokens_out": 195, "cost_rs": 0.0121, "latency_s": 1.115, "quality": 1.0,
+ "fallback": false, "router": {"latency_s": 0.166, "tokens_in": 300, "cost_rs": 0.0012}}
 ```
 
 ### How I tested it
-- **Prompts:** 60 invented call-centre requests in Hindi, Hinglish and English. I tuned on 20 and committed the other 40 to Git before running them. The mix is my assumption: 60% easy, 25% medium, 15% hard.
-- **Scoring:** code checks the 25 prompts with one right answer. Gemma marks the 15 open ones without being told which model wrote them.
-- **Extra baselines:** a careful buyer would ask "why not just use Flash?" and "why not simple rules?", so I tested both.
+- **Prompts:** invented call-centre requests in Hindi, Hinglish and English. My assumed mix is 60% easy, 25% medium and 15% hard, and 1 in 5 has no job tag.
+- **Kept apart:** I designed version 2 after seeing the first test's results, so I wrote 40 new prompts and committed them to Git before running them. Nothing was tuned afterwards.
+- **Scoring:** code checks the 23 prompts with one right answer. Gemma marks the 17 open ones without being told which model wrote them.
+- **Extra baseline:** a careful buyer would ask "why not just use Flash for everything?", so I tested that too.
 - **Hand check of the AI judge:** _PENDING: 18 answers to mark._
 
 ### What the results say
-1. **The cheapest model is not safe alone.** Sarvam 105B scored 95.8% on easy prompts but 25% on hard ones. Some of that is format: on one prompt it gave the right label but added its working, which I count as a failure because a bank's system could not read it.
-2. **The most expensive model did not earn its price.** GLM 5.3 and Flash both scored 100% on hard prompts. On eight tougher sums used during tuning, Flash got 22 of 24 and GLM 5.3 got 21.
-3. **My router lost points in few places.** The largest loss was one Hinglish complaint about unwanted loan *sales calls*, which 105B labelled as a loan *repayment* problem all three times. Prism had rated it simple with 0.92 confidence.
-4. **Prism did not clearly beat keyword rules.** I wrote both the prompts and the rules, though, so the rules had an unfair advantage. Real traffic would be a fairer test.
+1. **The router beats Flash on cost, not on quality.** It cost 15% less per request; resampling the prompts puts that between 6% and 23%. The 1.3-point quality lead could easily be chance, and hard prompts go to Flash either way.
+2. **The cheapest model is not safe alone.** Sarvam 105B scored 66.7% on hard prompts, and 25% in the first test. It is good value on simple jobs.
+3. **The most expensive model did not earn its price.** In neither test did GLM 5.3 clearly beat Flash, at about nine times the list price.
+4. **Simple jobs still hide traps.** "I never applied for a loan, but one is running in my name" is fraud. In one run of three, 105B called it a loan query. A job tag can't catch that.
 
-**My first policy was worse.** It sent every hard request to GLM 5.3 and cost Rs 22.82 per 1,000 on the tuning set. The current one cost Rs 7.11 on the same prompts. I changed it before the final run and changed nothing after.
+### How version 1 became version 2
+| First test, 40 earlier prompts | Cost per 1,000 | p95 latency | Quality |
+|---|---|---|---|
+| Always cheapest | Rs 1.91 | 0.99s | 83.8% |
+| Always frontier | Rs 40.86 | 2.57s | 97.7% |
+| Always Flash | Rs 4.54 | 1.17s | 98.5% |
+| Keyword rules | Rs 3.40 | 1.15s | 94.4% |
+| **Router, version 1** | **Rs 6.30** | **1.34s** | **95.8%** |
+
+Version 1 asked Prism about every request and sent hard, high-risk ones to GLM 5.3. It lost to always using Flash on all three measures. **The reason is commercial:** Prism costs Rs 4 per million tokens, while moving input from Flash to 105B saves only Rs 3.50. **Checking pays only when the price gap is much bigger than the cost of the check.** So version 2 stopped paying for answers the bank's software already has.
 
 ### What my quality score does not capture
-- Real customers: the prompts are invented, short and single-turn.
-- Small differences: with 40 prompts, one is worth 2.5 points, so gaps of 1–3 points prove little. The p95 is only indicative too.
+- Real customers: the prompts are invented, mostly short and single-turn.
+- Small differences: one prompt in 40 is worth 2.5 points. Flash scored 98.5% in one test and 95.6% in the other, so gaps of 1–3 points prove little. The p95 is only indicative too.
 - Whether the customer's problem was solved.
 - Judge mistakes, especially in Hindi and Hinglish.
-- A scoring fault I found afterwards: one router answer refused a fraud request correctly in Hinglish, but my check missed the wording. I left the score as it was. Corrected, the router would be at 96.7% overall and 100% on hard prompts.
+- My own checker's mistakes. The false refusal above also cost "always cheapest" about 2 points: without that prompt it scores 90.8%. In the first test, the checker missed a few correct Hinglish refusals. I left both scores as they were.
+- Wrong job tags. I assumed the bank's software labels its jobs correctly.
 - The cost of switching models mid-conversation, when discounts on repeated text can be lost. Cursor counts this; I don't.
 
 ### Trade-offs I considered and dropped
 | Option | Why not |
 |---|---|
-| Ask a chat model to pick the route | Slower and costlier than Prism, and its answer has to be parsed |
+| Prism on every request (version 1) | It cost more than it saved |
+| GLM 5.3 for hard, high-risk requests (version 1) | No sign it was more accurate. A bank that wants it can have it as a setting |
+| Ask a chat model to pick the route | Its answer has to be parsed, and it would be slower and costlier than Prism |
 | Try the cheap model first, then check its answer | Two calls for every hard request, and the check can be wrong too |
 | Train my own classifier | Needs real labelled traffic, which I don't have |
-| Give simple but high-risk requests to GLM 5.3 | No sign it was more accurate, at about nine times the price |
-| Remove GLM 5.3 completely | It is about a third of the router's monthly bill with no proven gain, but it gives a bank a stronger model for liability decisions. I would let the customer decide |
 
 ### Running it in a customer's VPC or an air-gapped site
 - **What moves:** the router is a small Python service with no outside packages. It needs the models, Prism, a config file and a log store inside the customer's network.
@@ -96,12 +109,15 @@ Needs Python 3.12 and a Sarvam API key. No packages to install.
 ```bash
 cp .env.example .env                                     # then add your key
 python test_router.py                                    # free, no key needed
+python router.py "mera card block kar do" --job classification
 python run_eval.py --split tuning --limit 3              # small live test
-python run_eval.py --split heldout --runs 3              # about 5 minutes, about Rs 10
-python economics.py results/heldout_20261224_195517.jsonl
+python run_eval.py --split heldout_v2 --runs 3 --setups cheapest middle frontier router_v1 router   # about 5 minutes, Rs 18
+python economics.py results/heldout_v2_20261224_200931.jsonl
 ```
 
-**For anyone using the 105B API:** the docs say `reasoning_effort: null` turns thinking off. On `/v2/chat/completions` it did not when I tested it; the string `"none"` did. On one label, output fell from 238 tokens to 4.
+**Two things for Sarvam's API team:**
+- The docs say `reasoning_effort: null` turns off 105B's thinking. On `/v2/chat/completions` it did not when I tested it; the string `"none"` did. On one label, output fell from 238 tokens to 4.
+- GLM 5.3 repeated one character until the 6,000-token limit on prompt n35, in all three runs. That one prompt cost Rs 2.36 each time.
 
 ---
 
@@ -113,16 +129,19 @@ A customer sending 50 million input and 10 million output tokens a month:
 |---|---|
 | 1. Always cheapest (Sarvam 105B) | **750** |
 | 2. Always frontier (GLM 5.3) | **10,200** |
-| 3. My router, including Rs 525 for Prism | **2,232** |
-| 4. **Saved against frontier** | **78.1%** |
-| *For comparison: always GLM 5.3 Flash* | *1,125 (89% saved)* |
+| 3. My router, including Rs 93 for Prism | **1,129** |
+| 4. **Saved against frontier** | **88.9%** |
+| *For comparison: always GLM 5.3 Flash* | *1,125* |
+| *For comparison: my version 1 router* | *1,502* |
 
-**Assumptions:** list prices, no GST, no caching discounts. The 10 million output tokens include hidden reasoning tokens. The split between models is the one measured in the final run, by tokens. Prism reads 2.6 tokens for every input token because my prompts are short and it also reads its own questions; longer requests would lower that. These are the customer's prices, not Sarvam's costs, which I don't know.
+**Assumptions:** list prices, no GST, no caching discounts. The 10 million output tokens include hidden reasoning tokens. The split between models is the one measured in the final run, by tokens: 105B handles 38% of input and 16% of output. One request in five has no job tag. These are the customer's prices, not Sarvam's costs, which I don't know.
+
+**Why the router ties with Flash here but costs 15% less per request:** this sum gives every model the same number of output tokens. In my test, 105B with thinking off wrote less than Flash for the same simple jobs. If every request carried a job tag, Prism's fee would disappear and the bill would be about Rs 1,035, or 8% below Flash.
 
 **What I take from this**
-1. **Check the price gap before selling a router.** Prism costs Rs 4 per million tokens. Moving input from Flash to 105B saves only Rs 3.50. Even if *every* request went to 105B, and Prism read each input just once, the bill would be Rs 950 against Rs 1,125 for Flash: 16% less at most. Against GLM 5.3, the gap is wide enough for routing to pay easily.
-2. **The brief's customer is too small to sell savings to.** The most anyone can save is Rs 9,450 a month. A Rs 2 crore account, on tokens alone at GLM 5.3 prices, would need about 163 times this volume. At my router's prices, about 750 times.
-3. **105B's introductory price runs only to the end of 2026.** Above 1.5 times today's price, Flash becomes cheaper for this workload. At double, my router would cost Rs 2,555 and still save 75% against GLM 5.3. Prices sit in `config.json`, so switching is a settings change.
+1. **Sell the move off the top model first.** That is about Rs 9,000 of the saving. Routing between two cheap models adds little, so I would not oversell it.
+2. **The brief's customer is too small to sell savings to.** The most anyone can save is Rs 9,450 a month. A Rs 2 crore account, on tokens alone at GLM 5.3 prices, would need about 163 times this volume. At my router's prices, about 1,500 times.
+3. **105B's introductory price runs only to the end of 2026.** Any rise makes the router dearer than Flash on this sum. The fix is one line in `config.json`: move the simple jobs to Flash. If 105B's price doubled and nobody changed anything, the router would cost Rs 1,360 and still save 87% against GLM 5.3.
 
 ---
 
@@ -164,13 +183,14 @@ Wrong for live voice agents, where 120ms is added to every turn, and for anyone 
 
 ## What I would do next
 1. Run the same test on 500 real, redacted requests from one customer, marked by its own team.
-2. Remove the GLM 5.3 route unless that test shows it is more accurate.
-3. Test on long documents and multi-turn chats, where Prism's share of the cost should fall.
+2. Measure how often job tags are missing or wrong, since version 2 depends on them.
+3. Spot-check a sample of simple jobs with Flash, to catch traps like the loan fraud message.
+4. Test on long documents and multi-turn chats.
 
 ## Notes and assumptions
 - **Scope:** I was asked to focus on the model router. I read that as this whole document and answered all three parts.
 - **Unclear points:** the brief gives both one week and 24 hours, and has no question 6. It asks for "four numbers", which I read as three monthly costs and the saving.
-- **What I took from others:** Cursor classifies each request before a model runs and lets customers choose a mode [[7]](#sources). Ramp gives teams approved models, spend limits and fallbacks [[8]](#sources). My version combines a classifier with rules a bank can read.
+- **What I took from others:** Cursor classifies each request before a model runs and lets customers choose a mode [[7]](#sources). Ramp gives teams approved models, spend limits and fallbacks [[8]](#sources). My version uses job tags and a classifier, with rules a bank can read.
 - **AI use:** I built this with Claude, which wrote much of the code and helped draft the text. All customer data is invented.
 
 ## Sources

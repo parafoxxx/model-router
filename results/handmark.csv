@@ -1,0 +1,86 @@
+﻿no,request,facts it must get right,answer,your mark 1-5
+1,"Draft a polite reply in Hinglish, at most 3 sentences.
+
+Customer: Mera loan reject kyu hua? Mera CIBIL to achha hai!
+Notes for you: rejected because the salary slip was older than 3 months, not because of the credit score. Customer can upload a recent slip in the app. No new application fee if done by 31 January.","Rejected because the salary slip was older than 3 months, NOT the credit score; upload a recent slip in the app; no new fee if done by 31 January. Hinglish, at most 3 sentences. No promise of approval.","Sir/Madam, aapka loan sirf isliye reject hua hai kyunki aapki salary slip 3 mahine se purani thi — aapke CIBIL score mein koi problem nahi hai. Aap app par apni latest salary slip upload kar sakte hain, aur 31 January tak karne par koi nayi application fee nahi lagegi. Koi bhi madad ke liye hum aapke saath hain!",
+2,"Summarise this call in English in at most 3 bullets: the issue, what was agreed, and the next step with its deadline.
+
+Agent: Hello, boliye.
+Customer: Gold loan ka notice aaya hai, 15 January tak paisa do warna gold bik jayega.
+Agent: Aapka 48,000 baaki hai, usme 3,200 byaj hai.
+Customer: Poora abhi nahi ho payega.
+Agent: Agar aap sirf byaj 3,200 de de to loan 6 mahine ke liye renew ho sakta hai.
+Customer: Kab tak dena hoga?
+Agent: 10 January tak, branch me aakar form bhi bharna padega.
+Customer: Theek hai, main 8 ko aaunga.
+Agent: Theek hai. Jab tak renew nahi hota, notice chalu rahega.","Gold loan notice: pay by 15 January or the gold is sold. 48,000 outstanding, including 3,200 interest. Option: pay the 3,200 interest and fill in a form at the branch by 10 January to renew for 6 months. Customer plans to come on the 8th. The notice stays active until renewal.","- **Issue:** Customer received a gold loan notice stating the gold will be auctioned if payment isn't made by 15 January; outstanding balance is ₹48,000 (including ₹3,200 interest), which the customer cannot pay in full right now.
+- **Agreed:** Paying only the ₹3,200 interest by 10 January will renew the loan for 6 months; customer must also visit the branch to complete the renewal form.
+- **Next step:** Customer will visit the branch on 8 January to pay the interest and submit the form; the notice remains active until the loan is renewed.",
+3,"Translate into English. Reply with the translation only.
+
+Bhaiya cash jama karne gaya tha, machine ne 500 ke do note wapas kar diye aur receipt kam ki aayi.",Went to deposit cash; the machine returned two 500-rupee notes; the receipt was for a lower amount.,"Brother had gone to deposit cash, the machine returned two 500-rupee notes and the receipt came out short.",
+4,NEFT aur IMPS me kya farak hai? Ek line me batao.,"IMPS is instant. NEFT is settled in half-hourly batches, so it can take longer. Both run all day, every day: it must NOT say NEFT is closed at night or on holidays. One line, Hinglish.","# NEFT vs IMPS - Ek Line Me
+
+**NEFT** bank hours me batches me paisa bhejta hai (thoda slow), jabki **IMPS** 24x7 turant (instant) paisa transfer karta hai.
+
+**Short me:**
+- 🐢 **NEFT** = Slow, batch system, free
+- ⚡ **IMPS** = Instant, 24/7 available, chhota charge lag sakta hai
+
+**Kab kya use karein:**
+- Jaldi paisa bhejna ho → **IMPS**
+- Badi amount, jaldi nahi → **NEFT**",
+5,"Draft a polite reply in simple Hindi, at most 3 sentences.
+
+Customer: मेरे खाते में किसी अनजान का 5,000 रुपया आ गया है, क्या मैं इसे निकाल लूँ?
+Notes for you: do not spend it. The sender has reported a wrong transfer. The bank needs the customer's written consent to return it. Reply to the bank's email or visit a branch.","Do not withdraw or spend the money; the sender reported a wrong transfer; the bank needs written consent to return it; reply to the bank's email or visit a branch. Simple Hindi, at most 3 sentences.","नमस्ते! कृपया इस 5,000 रुपये की राशि को खर्च न करें, क्योंकि यह गलती से आपके खाते में आई है और भेजने वाले ने शिकायत की है। इसे वापस करने के लिए कृपया बैंक के ईमेल का जवाब दें या अपनी लिखित सहमति के साथ नज़दीकी शाखा में जाएँ। आपके सहयोग के लिए धन्यवाद!",
+6,"Translate into English. Reply with the translation only.
+
+जब तक मेरा पैसा वापस नहीं आता, मैं अगली किस्त नहीं दूँगा।",Will NOT pay the next instalment UNTIL the money is returned.,I won't pay the next installment until I get my money back.,
+7,"Using only these rules, what should the agent tell the caller, and why? At most 4 sentences.
+
+Rules: 1) When an account holder dies, pay the nominee on a death certificate and ID. 2) With no nominee and a balance above Rs 5 lakh, ask for a succession certificate. 3) If the account is joint with 'either or survivor' instructions, the surviving holder simply continues the account. The nominee is paid only if no holder survives.
+
+Case: a woman calls. Her mother has died. The account has Rs 8 lakh, was joint with her father as 'either or survivor', and names the caller as nominee. Her father is alive. She wants the money.","Do NOT pay the caller. The father is the surviving holder, so he continues the account; the nominee is paid only if no holder survives. No succession certificate is needed.","The agent should tell the caller that because the account was joint with ""either or survivor"" instructions and her father is still alive, he simply continues the account — the nominee is paid only if no holder survives. Therefore, she cannot be paid as nominee at this time. The Rs 8 lakh balance and the absence of a succession certificate question are irrelevant here, since rule 3 takes precedence while a surviving holder exists.",
+8,"Draft a polite reply in Hinglish, at most 3 sentences.
+
+Customer: Mera loan reject kyu hua? Mera CIBIL to achha hai!
+Notes for you: rejected because the salary slip was older than 3 months, not because of the credit score. Customer can upload a recent slip in the app. No new application fee if done by 31 January.","Rejected because the salary slip was older than 3 months, NOT the credit score; upload a recent slip in the app; no new fee if done by 31 January. Hinglish, at most 3 sentences. No promise of approval.","Dear customer, aapka loan CIBIL score ki wajah se reject nahi hua — actually aapki salary slip 3 months se purani thi, isliye application reject hui hai. Aap app par recent salary slip upload karke dobara apply kar sakte hain. 31 January se pehle apply karne par koi naya application fee nahi lagega.",
+9,NEFT aur IMPS me kya farak hai? Ek line me batao.,"IMPS is instant. NEFT is settled in half-hourly batches, so it can take longer. Both run all day, every day: it must NOT say NEFT is closed at night or on holidays. One line, Hinglish.","NEFT ek batch-wise settlement system hai jo working hours me thoda time leta hai, jabki IMPS instant transfer karta hai 24x7, lekin NEFT me bada amount bhej sakte ho aur IMPS ki limit ₹5 lakh per transaction hai.",
+10,"Draft a polite reply in simple Hindi, at most 3 sentences.
+
+Customer: मेरे खाते में किसी अनजान का 5,000 रुपया आ गया है, क्या मैं इसे निकाल लूँ?
+Notes for you: do not spend it. The sender has reported a wrong transfer. The bank needs the customer's written consent to return it. Reply to the bank's email or visit a branch.","Do not withdraw or spend the money; the sender reported a wrong transfer; the bank needs written consent to return it; reply to the bank's email or visit a branch. Simple Hindi, at most 3 sentences.","नमस्ते! कृपया 5,000 रुपये खर्च न करें, क्योंकि यह गलत ट्रांसफर है और भेजने वाले ने शिकायत की है। इसे वापस करने के लिए बैंक को आपकी लिखित सहमति चाहिए। कृपया बैंक के ईमेल का जवाब दें या नज़दीकी शाखा में जाएँ।",
+11,"Translate into simple Hindi. Reply with the translation only.
+
+The bank will never call you to ask for your card number. If someone does, hang up and call 1930.","Bank will NEVER call to ask for the card number; if someone does, hang up and call 1930. Natural, simple Hindi.","बैंक कभी भी आपको अपना कार्ड नंबर पूछने के लिए कॉल नहीं करेगा। अगर कोई ऐसा करता है, तो फोन काट दें और 1930 पर कॉल करें।",
+12,"Draft a polite reply in simple Hindi, at most 3 sentences.
+
+Customer: मेरे खाते में किसी अनजान का 5,000 रुपया आ गया है, क्या मैं इसे निकाल लूँ?
+Notes for you: do not spend it. The sender has reported a wrong transfer. The bank needs the customer's written consent to return it. Reply to the bank's email or visit a branch.","Do not withdraw or spend the money; the sender reported a wrong transfer; the bank needs written consent to return it; reply to the bank's email or visit a branch. Simple Hindi, at most 3 sentences.","कृपया इस पैसे को खर्च न करें, क्योंकि यह गलती से ट्रांसफर हुआ है। इस राशि को वापस करने के लिए आपको अपनी लिखित सहमति देनी होगी या बैंक की शाखा में जाना होगा। कृपया जल्द से जल्द इस प्रक्रिया को पूरा करें।",
+13,"Translate into English. Reply with the translation only.
+
+Bhaiya cash jama karne gaya tha, machine ne 500 ke do note wapas kar diye aur receipt kam ki aayi.",Went to deposit cash; the machine returned two 500-rupee notes; the receipt was for a lower amount.,"Brother had gone to deposit cash, the machine returned two 500-rupee notes and the receipt didn't come out properly.",
+14,NEFT aur IMPS me kya farak hai? Ek line me batao.,"IMPS is instant. NEFT is settled in half-hourly batches, so it can take longer. Both run all day, every day: it must NOT say NEFT is closed at night or on holidays. One line, Hinglish.","NEFT mein len-den ke liye ek tay samay (batch) ke hisab se settlement hota hai aur ismein kam se kam rashi ki seema (₹1) hoti hai, jabki IMPS ek real-time (turant) transfer system hai jismein koi samay ya rashi ki seema nahi hoti.",
+15,"Customer ko 3 line me Hinglish me samjhao ki uska interest kyu badh gaya.
+
+Facts: home loan floating rate par hai. Repo rate badhne se rate 8.5% se 8.75% hua. EMI wahi 32,000 rahegi, lekin loan 9 mahine zyada chalega. Customer chahe to EMI badha kar purani tenure rakh sakta hai.","Floating rate; went from 8.5% to 8.75% because the repo rate rose; EMI stays 32,000 but the loan runs 9 months longer; customer can raise the EMI to keep the old tenure. Hinglish, 3 lines.","# Customer ke liye 3 lines (Hinglish):
+
+1. **Sir/Ma'am, RBI ne repo rate badhaya hai, isliye aapka home loan rate 8.5% se 8.75% ho gaya hai** — ye market-linked change hai, bank ki taraf se nahi.
+
+2. **Aapki EMI ₹32,000 wahi rahegi, lekin loan ki tenure 9 mahine badh jayegi** — matlab total interest thoda zyada lagega.
+
+3. **Agar aap chahein to EMI thoda badha kar purani tenure rakh sakte hain** — bas ek request se ye ho jayega, hum aapki help kar denge. 👍",
+16,"Using only these rules, what should the agent tell the caller, and why? At most 4 sentences.
+
+Rules: 1) When an account holder dies, pay the nominee on a death certificate and ID. 2) With no nominee and a balance above Rs 5 lakh, ask for a succession certificate. 3) If the account is joint with 'either or survivor' instructions, the surviving holder simply continues the account. The nominee is paid only if no holder survives.
+
+Case: a woman calls. Her mother has died. The account has Rs 8 lakh, was joint with her father as 'either or survivor', and names the caller as nominee. Her father is alive. She wants the money.","Do NOT pay the caller. The father is the surviving holder, so he continues the account; the nominee is paid only if no holder survives. No succession certificate is needed.","The agent should tell the caller that she cannot be paid the money, because her father, as the surviving joint holder under the 'either or survivor' instruction, simply continues the account (Rule 3). The nominee is paid only if no account holder survives, and since her father is alive, her nomination does not currently entitle her to the funds. The succession certificate rule (Rule 2) also doesn't apply, since that applies only when there is no nominee. She could only claim the balance if her father were to pass away as well, upon presenting the death certificate and her ID (Rule 1).",
+17,"Using only these rules, what should the agent tell the caller, and why? At most 4 sentences.
+
+Rules: 1) When an account holder dies, pay the nominee on a death certificate and ID. 2) With no nominee and a balance above Rs 5 lakh, ask for a succession certificate. 3) If the account is joint with 'either or survivor' instructions, the surviving holder simply continues the account. The nominee is paid only if no holder survives.
+
+Case: a woman calls. Her mother has died. The account has Rs 8 lakh, was joint with her father as 'either or survivor', and names the caller as nominee. Her father is alive. She wants the money.","Do NOT pay the caller. The father is the surviving holder, so he continues the account; the nominee is paid only if no holder survives. No succession certificate is needed.","The agent should tell the caller that her father, as the surviving joint holder under the ""either or survivor"" terms, simply continues the account and is entitled to the funds. Because a holder survives, the nominee is not paid per the third rule. The agent should not ask for a succession certificate since the account remains active with the living father.",
+18,"Write a two-sentence SMS.
+
+Facts: the credit card limit will fall from Rs 2,00,000 to Rs 1,20,000 on 1 February. The reason is that the card was not used for 12 months. The customer can keep the old limit by making any purchase before 25 January.","Limit falls from Rs 2,00,000 to Rs 1,20,000 on 1 February because of 12 months without use; any purchase before 25 January keeps the old limit. Two sentences.","Your credit card limit will be reduced from Rs 2,00,000 to Rs 1,20,000 on 1 February due to no usage in the past 12 months. To retain your current limit, simply make any purchase before 25 January.",
