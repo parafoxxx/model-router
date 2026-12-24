@@ -62,7 +62,7 @@ One real entry, shortened. Full logs are in [`results/`](results/).
 - **Hand check of the AI judge:** _PENDING: 18 answers to mark._
 
 ### What the results say
-1. **The router beats Flash on cost, not on quality.** It cost 15% less per request; resampling the prompts puts that between 6% and 23%. The 1.3-point quality lead could easily be chance, and hard prompts go to Flash either way.
+1. **The router beats Flash on cost, not on quality.** It cost 15% less per request; resampling the prompts puts that between 5% and 27%. The 1.3-point quality lead could easily be chance, and hard prompts go to Flash either way.
 2. **The cheapest model is not safe alone.** Sarvam 105B scored 66.7% on hard prompts, and 25% in the first test. It is good value on simple jobs.
 3. **The most expensive model did not earn its price.** In neither test did GLM 5.3 clearly beat Flash, at about nine times the list price.
 4. **Simple jobs still hide traps.** "I never applied for a loan, but one is running in my name" is fraud. In one run of three, 105B called it a loan query. A job tag can't catch that.
