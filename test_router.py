@@ -64,12 +64,15 @@ class RoutingTests(unittest.TestCase):
             ("translation", "Please calculate liability", M),
         ]:
             with self.subTest(job=job, prompt=prompt):
-                a = router.answer(prompt, job=job)
+                a = router.answer(prompt, "router_v3", job)
                 self.assertEqual(a["setup"], "router_v3")
                 self.assertEqual(a["route"], expected)
                 self.assertFalse(a["router"]["prism_checked"])
                 self.assertEqual(a["router"]["cost_rs"], 0)
                 self.assertGreaterEqual(a["wall_s"], a["latency_s"])
+
+    def test_version_2_is_the_default(self):
+        self.assertEqual(router.answer("hello", job="translation")["setup"], "router_v2")
 
     def test_technical_fallback_and_cost(self):
         for text, error in (("", "empty_answer"), ("length", "cut_off"), ("timeout", "timeout")):

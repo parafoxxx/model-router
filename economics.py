@@ -37,7 +37,7 @@ def main():
     with open(sys.argv[1], encoding="utf-8") as log:
         rows = [json.loads(line) for line in log]
     available = {r["setup"] for r in rows}
-    name = next((s for s in ("router_v3", "router_v2", "router", "router_v1") if s in available), None)
+    name = next((s for s in ("router_v2", "router", "router_v3", "router_v1") if s in available), None)
     if len(sys.argv) == 3:
         name = sys.argv[2]
     if name not in available:

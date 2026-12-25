@@ -188,8 +188,8 @@ def route_v1(prompt):
     return CHEAP, f"simple and confident ({conf:.2f})", info
 
 
-def answer(prompt, setup="router_v3", job=None):
-    """Use the caller's job tag only. The legacy 'router' setup still selects V2."""
+def answer(prompt, setup="router_v2", job=None):
+    """Version 2 is the final router. 'router' is its older name in the first logs."""
     start = time.perf_counter()
     info = dict(NO_CHECK)
     if setup == "router_v3":
@@ -230,7 +230,7 @@ if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("prompt", nargs="+")
-    parser.add_argument("--setup", choices=ROUTERS + tuple(BASELINES), default="router_v3")
+    parser.add_argument("--setup", choices=ROUTERS + tuple(BASELINES), default="router_v2")
     parser.add_argument("--job")
     args = parser.parse_args()
     print(json.dumps(answer(" ".join(args.prompt), args.setup, args.job), ensure_ascii=False, indent=2))
