@@ -1,0 +1,22 @@
+{
+  "split": "heldout_v3",
+  "limit": null,
+  "runs": 3,
+  "setups": [
+    "cheapest",
+    "middle",
+    "frontier",
+    "router_v1",
+    "router_v2",
+    "router_v3"
+  ],
+  "workers": 8,
+  "shuffle_seed": 1,
+  "sha256": {
+    "config.json": "6bd9dbe22fc2f70521923801ac75432a7a857507afce6791a05c91fa68784bca",
+    "router.py": "c9069dc8c951712c148ac83f06f80e7171e7d9d493fd8246da3310e62bce512a",
+    "judge.py": "d207e63ce2fd6d73ef5e2bd0262c2d8137a2b6fbff63c38bbd43383a4b85e8ea",
+    "run_eval.py": "289cbe30477c90aa03c74c3c946e3a8527517d4f5d9c177da819f3c69306f393",
+    "data/heldout_v3.jsonl": "798e9b164f4e4e592977072d2c3d84a7bfeaec020bc6753360f6a142aa1d07df"
+  }
+}

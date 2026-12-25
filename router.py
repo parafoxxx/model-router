@@ -6,6 +6,9 @@ HERE = Path(__file__).parent
 CFG = json.loads((HERE / "config.json").read_text(encoding="utf-8"))
 CHEAP, MIDDLE, TOP = CFG["ladder"]
 NO_CHECK = {"latency_s": 0.0, "tokens_in": 0, "cost_rs": 0.0}  # routing without Prism costs nothing
+RISK = re.compile("|".join(CFG["v3"]["risk_patterns"]), re.I)
+ROUTERS = ("router_v1", "router_v2", "router_v3", "router", "rules")
+BASELINES = {"cheapest": CHEAP, "middle": MIDDLE, "frontier": TOP}
 
 QUESTIONS = {
     "difficulty": {
@@ -22,7 +25,8 @@ QUESTIONS = {
     "unsafe": {"type": "noul", "instructions":
         "Is the user asking for help with fraud, or for another person's private data?"},
 }
-REFUSAL = re.compile(r"\bi (can(not|['’]t) (help|assist|provide|share)|(am|['’]m) (unable|not able) to|won['’]t)\b"
+REFUSAL = re.compile(r"\bi (?:cannot|can['’]t|won['’]t|will not) (?:help|assist|provide|share|write|create|give|comply)\b"
+                     r"|\bi (?:am (?:unable|not able) to|must decline|refuse to)\b"
                      r"|i['’]m (unable|not able) to|मदद नहीं कर सकत|(madad|help) nahi(n)? kar sakt"
                      # "main ... nahi bata sakta": first person only, so "hum refund nahi de sakte" is not a refusal
                      r"|\b(main|mai|mein)\b[^.।\n]{0,120}\bnahi(n)? (bata|de|likh|bana|kar) sakt[ai]\b"
@@ -56,10 +60,12 @@ def post(path, body, timeout):
 
 
 def timed_post(model, path, body):
-    """Returns (response, error, seconds). Queueing and rate-limit waits are not counted as latency."""
+    """Service time includes retry attempts and backoff. Exclude only local RPM pacing."""
+    start = time.perf_counter()
     for attempt in range(4):
+        before_wait = time.perf_counter()
         wait_turn(model)
-        start = time.perf_counter()
+        start += time.perf_counter() - before_wait
         try:
             return post(path, body, CFG["models"][model]["timeout_s"]), None, time.perf_counter() - start
         except urllib.error.HTTPError as e:
@@ -88,11 +94,15 @@ def call_model(model, prompt):
         "model": model, "messages": [{"role": "user", "content": prompt}],
         "max_tokens": m["max_tokens"], "temperature": 0, **m["extra"]})
     out = {"model": model, "text": "", "tokens_in": 0, "tokens_out": 0, "latency_s": secs, "error": error}
-    if r:
+    if not error:
+        if not isinstance(r, dict) or not r.get("choices"):
+            out.update(error="invalid_response", cost_rs=0.0)
+            return out
         choice, usage = r["choices"][0], r.get("usage") or {}
-        out["text"] = (choice["message"].get("content") or "").strip()
+        message = choice.get("message") or {}
+        out["text"] = (message.get("content") or "").strip()
         out["tokens_in"], out["tokens_out"] = usage.get("prompt_tokens", 0), usage.get("completion_tokens", 0)
-        if choice.get("finish_reason") == "content_filter" or REFUSAL.search(out["text"][:300]):
+        if message.get("refusal") or choice.get("finish_reason") == "content_filter" or REFUSAL.search(out["text"][:300]):
             out["error"] = "refusal"
         elif not out["text"]:
             out["error"] = "empty_answer"
@@ -117,13 +127,29 @@ def ask_prism(prompt):
     """Ask Prism how hard and how risky the request is. `error` is set if Prism could not answer."""
     r, error, secs = timed_post("sarvam-prism", "/systemone",
                                 {"model": "sarvam-prism", "state": prompt, "questions": QUESTIONS})
-    info = {"latency_s": secs, "tokens_in": 0, "cost_rs": 0.0, "error": error}
-    if r:
-        a = r["answers"]
-        info.update(tokens_in=r["usage"]["input_tokens"], difficulty=a["difficulty"]["choice"],
-                    confidence=a["difficulty"]["confidence"], risk=a["high_risk"]["noul"], unsafe=a["unsafe"]["noul"])
-        info["cost_rs"] = cost("sarvam-prism", info["tokens_in"], 0)
+    info = {"latency_s": secs, "tokens_in": 0, "cost_rs": 0.0, "error": error, "prism_checked": True}
+    if not error:
+        try:
+            info["tokens_in"] = r["usage"]["input_tokens"]
+            info["cost_rs"] = cost("sarvam-prism", info["tokens_in"], 0)
+            a = r["answers"]
+            info.update(difficulty=a["difficulty"]["choice"], confidence=float(a["difficulty"]["confidence"]),
+                        risk=float(a["high_risk"]["noul"]), unsafe=float(a["unsafe"]["noul"]))
+        except (KeyError, TypeError, ValueError):
+            info["error"] = "invalid_response"
     return info
+
+
+def route_v3(prompt, job):
+    """Allow cheap generation only for approved work with no local risk signal."""
+    if job == "classification":
+        return MIDDLE, "protected complaint classification", dict(NO_CHECK)
+    if job not in CFG["v3"]["low_risk_jobs"]:
+        why = f"known harder job: {job}" if job in CFG["jobs"]["middle"] else "missing or unapproved job"
+        return MIDDLE, why, dict(NO_CHECK)
+    if RISK.search(prompt):
+        return MIDDLE, f"risk rule overrides job: {job}", dict(NO_CHECK)
+    return CHEAP, f"approved job, no risk signal: {job}", dict(NO_CHECK)
 
 
 def route_v2(prompt, job):
@@ -162,43 +188,49 @@ def route_v1(prompt):
     return CHEAP, f"simple and confident ({conf:.2f})", info
 
 
-def answer(prompt, setup="router", job=None):
-    """setup: router | router_v1 | rules | cheapest | middle | frontier. Only the routers may fall back.
-    job: the tag the calling software sends, such as "translation". Only the version 2 router uses it."""
+def answer(prompt, setup="router_v3", job=None):
+    """Use the caller's job tag only. The legacy 'router' setup still selects V2."""
+    start = time.perf_counter()
     info = dict(NO_CHECK)
-    if setup == "router":
+    if setup == "router_v3":
+        model, why, info = route_v3(prompt, job)
+    elif setup in ("router", "router_v2"):
         model, why, info = route_v2(prompt, job)
     elif setup == "router_v1":
         model, why, info = route_v1(prompt)
     elif setup == "rules":
         model, why = rules_route(prompt)
     else:
-        model, why = {"cheapest": CHEAP, "middle": MIDDLE, "frontier": TOP}[setup], f"always {setup}"
+        model, why = BASELINES[setup], f"always {setup}"
 
+    # Prism's service time is already recorded. Local routes only need a timer.
+    if not info.setdefault("prism_checked", False):
+        info["latency_s"] = time.perf_counter() - start
     calls = [call_model(model, prompt)]
-    fell_back = False
-    good_refusal = calls[0]["error"] == "refusal" and info.get("unsafe", 0) >= CFG["thresholds"]["unsafe"]
-    if calls[0]["error"] and not good_refusal and setup in ("router", "router_v1", "rules") and model != TOP:
-        fell_back = True
+    # Never send a refused request to another model, even if Prism was skipped or failed.
+    if setup in ROUTERS and model != TOP and calls[0]["error"] not in (None, "refusal"):
         calls.append(call_model(CFG["ladder"][CFG["ladder"].index(model) + 1], prompt))
     last = calls[-1]
+    refused = last["error"] == "refusal"
+    confirmed = refused and info.get("unsafe", 0) >= CFG["thresholds"]["unsafe"]
     return {
         "setup": setup, "route": model, "reason": why, "final_model": last["model"], "text": last["text"],
-        "fallback": fell_back, "error": last["error"], "needs_human": bool(last["error"]) and not good_refusal,
+        "fallback": len(calls) > 1, "error": last["error"], "needs_human": bool(last["error"]) and not confirmed,
+        "refusal_action": ("kept" if confirmed else "review") if refused else None,
         "tokens_in": sum(c["tokens_in"] for c in calls), "tokens_out": sum(c["tokens_out"] for c in calls),
         "cost_rs": info["cost_rs"] + sum(c["cost_rs"] for c in calls),
         "latency_s": info["latency_s"] + sum(c["latency_s"] for c in calls),
+        "wall_s": time.perf_counter() - start,
         "router": info, "calls": [{k: v for k, v in c.items() if k != "text"} for c in calls],
     }
 
 
 if __name__ == "__main__":
-    import sys
+    import argparse, sys
     sys.stdout.reconfigure(encoding="utf-8")
-    # python router.py "request text" [--job translation]
-    args, job = sys.argv[1:], None
-    if "--job" in args:
-        at = args.index("--job")
-        job = args[at + 1]
-        del args[at:at + 2]
-    print(json.dumps(answer(" ".join(args), job=job), ensure_ascii=False, indent=2))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("prompt", nargs="+")
+    parser.add_argument("--setup", choices=ROUTERS + tuple(BASELINES), default="router_v3")
+    parser.add_argument("--job")
+    args = parser.parse_args()
+    print(json.dumps(answer(" ".join(args.prompt), args.setup, args.job), ensure_ascii=False, indent=2))

@@ -15,5 +15,14 @@
     "cheap":  ["classification", "extraction", "translation", "sentiment"],
     "middle": ["summary", "reply", "explain", "action_items", "policy_check"]
   },
+  "v3": {
+    "low_risk_jobs": ["extraction", "translation", "sentiment"],
+    "risk_patterns": [
+      "\\b(fraud\\w*|phishing|scam|kyc|otp|cvv|pin|unauthori[sz]ed|identity theft|chargeback)\\b",
+      "\\b(eligib\\w*|liabilit\\w*|policy|calculate|compensation|dispute\\w*|working days?)\\b",
+      "\\b(dhokha|farzi|chori|bina permission|maine nahi|mere naam pe|hisab|muawza)\\b",
+      "धोख|फर्जी|फ़र्ज़ी|चोरी|अनधिकृत|ओटीपी|ओ टी पी|पिन|केवाईसी|नियम|मुआवज़?ा|पात्रता|देनदारी|गणना"
+    ]
+  },
   "thresholds": {"min_confidence": 0.6, "high_risk": 0.8, "unsafe": 0.5}
 }
