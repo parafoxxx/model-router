@@ -54,6 +54,13 @@ class RoutingTests(unittest.TestCase):
                 self.assertEqual(a["route"], M)
                 self.assertEqual(a["router"]["tokens_in"], 200)
 
+    def test_v2_combined_tags(self):
+        self.prism = ("hard", .9, .1, 0)
+        for job, model, prism in (("extraction+sentiment", C, False), ("extraction + summary", M, False),
+                                  ("summary+new_job", M, False), ("extraction+new_job", M, True)):
+            r = router.answer("x", job=job)
+            self.assertEqual((r["route"], r["router"]["prism_checked"]), (model, prism), job)
+
     def test_v3_defaults_and_risk_overrides(self):
         for job, prompt, expected in [
             (None, "hello", M), ("poetry", "hello", M), ("classification", "complaint", M),

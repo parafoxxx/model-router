@@ -1,0 +1,100 @@
+{"id": "r00233", "scenario": "scn_pf_012", "text": "The customer did not receive a successful payment receipt, but money was taken.", "topic": "payment_failed", "mood": "negative"}
+{"id": "r00389", "scenario": "scn_rs_005", "text": "Return process complete hai, but refund status abhi pending hai. 😟", "topic": "refund_status", "mood": "neutral"}
+{"id": "r01164", "scenario": "scn_co_004", "text": "Please tell me whether cancellation is available before the order ships.", "topic": "cancel_order", "mood": "neutral"}
+{"id": "r01757", "scenario": "scn_kyc_003", "text": "पहचान जांच जमा है, बैंक प्रोफाइल पर अनुमोदन नहीं आया।", "topic": "kyc_verification", "mood": "neutral"}
+{"id": "r00673", "scenario": "scn_od_004", "text": "The replacement package is late again; please check the latest route scan. 👍", "topic": "order_delay", "mood": "neutral"}
+{"id": "r00306", "scenario": "scn_rs_001", "text": "Cancellation confirmation mil gaya lekin refund balance mein visible nahi hai. 👍", "topic": "refund_status", "mood": "negative"}
+{"id": "r00274", "scenario": "scn_pf_014", "text": "Can I complete this failed subscription payment manually?", "topic": "payment_failed", "mood": "neutral"}
+{"id": "r01775", "scenario": "scn_kyc_004", "text": "KYC approval nhi hua, payment account se transaction nahi ja rahi.", "topic": "kyc_verification", "mood": "negative"}
+{"id": "r01290", "scenario": "scn_co_010", "text": "Replacement item ab extra hai order cancel option dikhao.", "topic": "cancel_order", "mood": "neutral"}
+{"id": "r00870", "scenario": "scn_od_014", "text": "School reopening se pehle parcel chahiye, order processing mein hi hai.", "topic": "order_delay", "mood": "negative"}
+{"id": "r00543", "scenario": "scn_rs_013", "text": "Settlement cancel hua, amount return ka status urgently bataiye.", "topic": "refund_status", "mood": "negative"}
+{"id": "r02487", "scenario": "scn_bd_005", "text": "Statement mein large debit hai, account protection aur chargeback batao.", "topic": "billing_dispute", "mood": "negative"}
+{"id": "r00171", "scenario": "scn_pf_009", "text": "First payment unsuccessful hai, kya main details dobara enter karun?", "topic": "payment_failed", "mood": "neutral"}
+{"id": "r02996", "scenario": "scn_fb_015", "text": "Statement view useful hai, search option aur visible karo. 😟", "topic": "feedback_or_other", "mood": "neutral"}
+{"id": "r02668", "scenario": "scn_bd_014", "text": "कृपया सामान्य तरीके से मोबाइल शुल्क की समीक्षा करें।", "topic": "billing_dispute", "mood": "neutral"}
+{"id": "r00777", "scenario": "scn_od_009", "text": "The parcel is overdue so I need a dependable delivery update today.", "topic": "order_delay", "mood": "negative"}
+{"id": "r02772", "scenario": "scn_fb_004", "text": "बैंक टीम की त्वरित सहायता के लिए धन्यवाद।", "topic": "feedback_or_other", "mood": "positive"}
+{"id": "r01583", "scenario": "scn_li_010", "text": "Login ke baad bank activity update hone mein delay hai.", "topic": "login_issue", "mood": "neutral"}
+{"id": "r02299", "scenario": "scn_nr_010", "text": "Data pack renew nhi hua, recharge payment abhi fail dikhta hai.", "topic": "network_or_recharge_issue", "mood": "negative"}
+{"id": "r01575", "scenario": "scn_li_009", "text": "The code is correct but the telecom login page keeps rejecting it. 🙂", "topic": "login_issue", "mood": "negative"}
+{"id": "r00726", "scenario": "scn_od_007", "text": "दो दिनों से डिलीवरी के लिए निकला पार्सल नहीं पहुंचा।", "topic": "order_delay", "mood": "negative"}
+{"id": "r00299", "scenario": "scn_pf_015", "text": "Second attempt ke baad bhi payment nahi hua, please checkout check karein.", "topic": "payment_failed", "mood": "negative"}
+{"id": "r02460", "scenario": "scn_bd_003", "text": "डुप्लीकेट भुगतान हटाकर सही बिल दिखाएं।", "topic": "billing_dispute", "mood": "negative"}
+{"id": "r00462", "scenario": "scn_rs_009", "text": "The cancelled booking refund must arrive before my next expense.", "topic": "refund_status", "mood": "negative"}
+{"id": "r00881", "scenario": "scn_od_015", "text": "Pickup point ko parcel kai din se nahi mila, tracking bhi same hai.", "topic": "order_delay", "mood": "neutral"}
+{"id": "r00520", "scenario": "scn_rs_011", "text": "रिफंड का वादा हुआ था, लेकिन अतिरिक्त रिचार्ज की राशि नहीं मिली।", "topic": "refund_status", "mood": "negative"}
+{"id": "r00529", "scenario": "scn_rs_012", "text": "Return approval ke baad paisa aane ka expected time kya hai?", "topic": "refund_status", "mood": "neutral"}
+{"id": "r00336", "scenario": "scn_rs_002", "text": "Mujhe reversal ka status chahiye, paisa wallet mein reflect nhi hua.", "topic": "refund_status", "mood": "neutral"}
+{"id": "r01805", "scenario": "scn_kyc_006", "text": "pls show where I can upload documents for payment verification.", "topic": "kyc_verification", "mood": "neutral"}
+{"id": "r00064", "scenario": "scn_pf_004", "text": "Paisa kat gaya par prepaid recharge activate nahi hua, please check urgently.", "topic": "payment_failed", "mood": "negative"}
+{"id": "r01938", "scenario": "scn_wd_012", "text": "One-ear audio issue ke liye pickup arrange karo, please.", "topic": "wrong_or_damaged_item", "mood": "negative"}
+{"id": "r02061", "scenario": "scn_kyc_014", "text": "Payment KYC urgent fail hai rejected document se transfer block ho gaya.", "topic": "kyc_verification", "mood": "negative"}
+{"id": "r01996", "scenario": "scn_wd_015", "text": "The safety item was damaged on arrival, please mark the replacement urgent.", "topic": "wrong_or_damaged_item", "mood": "negative"}
+{"id": "r02733", "scenario": "scn_fb_002", "text": "Can you note my suggestion about more accurate delivery time estimates?", "topic": "feedback_or_other", "mood": "neutral"}
+{"id": "r01650", "scenario": "scn_li_013", "text": "Login screen par verification failed message baar baar aata hai.", "topic": "login_issue", "mood": "negative"}
+{"id": "r02845", "scenario": "scn_fb_008", "text": "Support ne account process step by step clear kara diya.", "topic": "feedback_or_other", "mood": "positive"}
+{"id": "r02126", "scenario": "scn_nr_002", "text": "pls check why my network speed has dropped today. 😟", "topic": "network_or_recharge_issue", "mood": "negative"}
+{"id": "r01865", "scenario": "scn_kyc_009", "text": "Please show the required documents for basic banking identity verification.", "topic": "kyc_verification", "mood": "neutral"}
+{"id": "r00025", "scenario": "scn_pf_002", "text": "Card payment reject hua hai, kya merchant side se issue hai?", "topic": "payment_failed", "mood": "neutral"}
+{"id": "r01069", "scenario": "scn_wd_009", "text": "Please check the dented pan and tell me the exchange steps.", "topic": "wrong_or_damaged_item", "mood": "negative"}
+{"id": "r02464", "scenario": "scn_bd_004", "text": "दूरसंचार बिल में अनजान शुल्क है, कृपया जांच करें।", "topic": "billing_dispute", "mood": "negative"}
+{"id": "r02100", "scenario": "scn_kyc_015", "text": "KYC status pending dikh raha, normal approval ka wait hai.", "topic": "kyc_verification", "mood": "neutral"}
+{"id": "r01952", "scenario": "scn_wd_013", "text": "टूटे हुए कप को बदलने के लिए पिकअप चाहिए।", "topic": "wrong_or_damaged_item", "mood": "negative"}
+{"id": "r01616", "scenario": "scn_li_011", "text": "Payment profile restricted hai aur mujhe transaction verify karna hai.", "topic": "login_issue", "mood": "negative"}
+{"id": "r00018", "scenario": "scn_pf_001", "text": "UPI request declined hai aur mujhe same bill pay karna hai.", "topic": "payment_failed", "mood": "negative"}
+{"id": "r00357", "scenario": "scn_rs_003", "text": "The merchant has returned the money, but my bank has not shown it yet.", "topic": "refund_status", "mood": "neutral"}
+{"id": "r02684", "scenario": "scn_bd_015", "text": "बैंक खाते की बड़ी संदिग्ध निकासी पर तुरंत रोक लगाएं।", "topic": "billing_dispute", "mood": "negative"}
+{"id": "r02386", "scenario": "scn_nr_015", "text": "pls restore the mobile network immediately; work cannot wait. 🙏", "topic": "network_or_recharge_issue", "mood": "negative"}
+{"id": "r01430", "scenario": "scn_li_002", "text": "SECURITY ATTEMPTS KE BAAD ACCOUNT ACCESS BAND HAI, AB LOGIN KARNA HAI.", "topic": "login_issue", "mood": "negative"}
+{"id": "r00056", "scenario": "scn_pf_003", "text": "Payment fail hua aur paisa bhi debit hai, कृपया जल्दी बताइए।", "topic": "payment_failed", "mood": "negative"}
+{"id": "r01637", "scenario": "scn_li_012", "text": "बैंक में प्रवेश सफल है, लेकिन सारांश अभी अपडेट नहीं हुआ।", "topic": "login_issue", "mood": "neutral"}
+{"id": "r01499", "scenario": "scn_li_005", "text": "Bank profile login par missing hai, urgent payment approve karni hai.", "topic": "login_issue", "mood": "negative"}
+{"id": "r02509", "scenario": "scn_bd_006", "text": "The payment amount includes a small fee I did not expect.", "topic": "billing_dispute", "mood": "neutral"}
+{"id": "r02171", "scenario": "scn_nr_004", "text": "SIM service active nahi ho rahi, network team ko check karna hai. 🙏", "topic": "network_or_recharge_issue", "mood": "negative"}
+{"id": "r01560", "scenario": "scn_li_008", "text": "Urgent account access chahiye, verification error abhi solve karo.", "topic": "login_issue", "mood": "negative"}
+{"id": "r01446", "scenario": "scn_li_003", "text": "Mera payment login password reset pending hai access kaise milega", "topic": "login_issue", "mood": "neutral"}
+{"id": "r02704", "scenario": "scn_fb_001", "text": "भुगतान प्रक्रिया आसान थी धन्यवाद।", "topic": "feedback_or_other", "mood": "positive"}
+{"id": "r01828", "scenario": "scn_kyc_007", "text": "I need immediate banking KYC help before a time-sensitive payment.", "topic": "kyc_verification", "mood": "negative"}
+{"id": "r00792", "scenario": "scn_od_010", "text": "Sorting location par package ruk gaya delivery kab hogi", "topic": "order_delay", "mood": "neutral"}
+{"id": "r01916", "scenario": "scn_wd_011", "text": "The delivered colour does not match my selection, pls guide the return.", "topic": "wrong_or_damaged_item", "mood": "neutral"}
+{"id": "r02656", "scenario": "scn_bd_013", "text": "Urgent account protection ke saath unknown payment reverse karo.", "topic": "billing_dispute", "mood": "negative"}
+{"id": "r01855", "scenario": "scn_kyc_008", "text": "Payment profile mein correction karne ke baad KYC submit karna hai.", "topic": "kyc_verification", "mood": "negative"}
+{"id": "r02610", "scenario": "scn_bd_011", "text": "Statement mein extra line hai, bank billing explanation chahiye.", "topic": "billing_dispute", "mood": "neutral"}
+{"id": "r02912", "scenario": "scn_fb_011", "text": "दूरसंचार ऐप में लाभों का साफ सारांश चाहिए।", "topic": "feedback_or_other", "mood": "neutral"}
+{"id": "r00433", "scenario": "scn_rs_007", "text": "Transfer return ka confirmation mila, lekin credit time samajhna hai.", "topic": "refund_status", "mood": "neutral"}
+{"id": "r02040", "scenario": "scn_kyc_012", "text": "Identity check abhi start nahi hua, correct option dikhao.", "topic": "kyc_verification", "mood": "neutral"}
+{"id": "r02793", "scenario": "scn_fb_005", "text": "Transaction smooth tha, status history mein date clearly dikhao.", "topic": "feedback_or_other", "mood": "neutral"}
+{"id": "r00107", "scenario": "scn_pf_006", "text": "वॉलेट भुगतान पूरा नहीं हुआ, कृपया कारण बताएं।", "topic": "payment_failed", "mood": "negative"}
+{"id": "r02355", "scenario": "scn_nr_013", "text": "The mobile line has occasional lag during browsing.", "topic": "network_or_recharge_issue", "mood": "neutral"}
+{"id": "r02002", "scenario": "scn_kyc_011", "text": "My banking identity document was rejected because details did not match.", "topic": "kyc_verification", "mood": "negative"}
+{"id": "r01884", "scenario": "scn_kyc_010", "text": "The payment profile needs immediate KYC correction to release funds.", "topic": "kyc_verification", "mood": "negative"}
+{"id": "r01462", "scenario": "scn_li_004", "text": "नए फोन पर दूरसंचार खाते में प्रवेश की समस्या है।", "topic": "login_issue", "mood": "negative"}
+{"id": "r01730", "scenario": "scn_kyc_002", "text": "THE PAYMENT ACCOUNT NEEDS ANOTHER IDENTITY CHECK AFTER A REJECTED UPLOAD.", "topic": "kyc_verification", "mood": "negative"}
+{"id": "r02339", "scenario": "scn_nr_012", "text": "Data speed low hai aur outgoing calls cut ho rahi hain.", "topic": "network_or_recharge_issue", "mood": "negative"}
+{"id": "r00250", "scenario": "scn_pf_013", "text": "Maine recharge kiya par failed status hai, validity ab bohot kam hai.", "topic": "payment_failed", "mood": "negative"}
+{"id": "r01188", "scenario": "scn_co_005", "text": "Mujhe changed plan ki wajah se gift shipment rokni hai.", "topic": "cancel_order", "mood": "negative"}
+{"id": "r00082", "scenario": "scn_pf_005", "text": "The transfer attempt was unsuccessful and I need to understand the next step.", "topic": "payment_failed", "mood": "neutral"}
+{"id": "r01018", "scenario": "scn_wd_006", "text": "Parcel mein missing parts hain, invoice ke hisaab se check karo.", "topic": "wrong_or_damaged_item", "mood": "negative"}
+{"id": "r02752", "scenario": "scn_fb_003", "text": "दूरसंचार सेवा सामान्य है, केवल पैक सूचना सुधारें।", "topic": "feedback_or_other", "mood": "neutral"}
+{"id": "r02628", "scenario": "scn_bd_012", "text": "कृपया दोहरी डिलीवरी फीस की वापसी शुरू करें।", "topic": "billing_dispute", "mood": "negative"}
+{"id": "r00955", "scenario": "scn_wd_003", "text": "काम रुक गया है क्योंकि नए कीबोर्ड की कुंजियां missing हैं।", "topic": "wrong_or_damaged_item", "mood": "negative"}
+{"id": "r02556", "scenario": "scn_bd_008", "text": "Order cancellation ke baad billing adjustment sahi nahi hai.", "topic": "billing_dispute", "mood": "negative"}
+{"id": "r01511", "scenario": "scn_li_006", "text": "Payment account sign in ke baad page reload hota rehta hai.", "topic": "login_issue", "mood": "neutral"}
+{"id": "r01244", "scenario": "scn_co_008", "text": "pls cancel the duplicate order now so both parcels are not sent.", "topic": "cancel_order", "mood": "negative"}
+{"id": "r00975", "scenario": "scn_wd_004", "text": "Different model receive hua hai, return label kaise milega?", "topic": "wrong_or_damaged_item", "mood": "neutral"}
+{"id": "r01029", "scenario": "scn_wd_007", "text": "I received the wrong shoe size & want an exchange.", "topic": "wrong_or_damaged_item", "mood": "neutral"}
+{"id": "r00156", "scenario": "scn_pf_008", "text": "Aaj ki fee payment reject hui late charge nahi chahiye.", "topic": "payment_failed", "mood": "negative"}
+{"id": "r00185", "scenario": "scn_pf_010", "text": "Payment screen freeze hui aur transaction complete nahi hua.", "topic": "payment_failed", "mood": "negative"}
+{"id": "r01222", "scenario": "scn_co_007", "text": "THE ACCIDENTAL ORDER QUANTITY IS UNCLEAR, PLEASE HELP ME CANCEL IT.", "topic": "cancel_order", "mood": "negative"}
+{"id": "r02250", "scenario": "scn_nr_008", "text": "The pack remains pending although the recharge amount was deducted.", "topic": "network_or_recharge_issue", "mood": "neutral"}
+{"id": "r02865", "scenario": "scn_fb_009", "text": "Please note a small suggestion about clearer transaction summaries.", "topic": "feedback_or_other", "mood": "neutral"}
+{"id": "r02570", "scenario": "scn_bd_009", "text": "Telecom account se high charge laga usage report abhi dikhao.", "topic": "billing_dispute", "mood": "negative"}
+{"id": "r01053", "scenario": "scn_wd_008", "text": "Mera case phone size ke hisaab se wrong hai, replacement chahiye.", "topic": "wrong_or_damaged_item", "mood": "negative"}
+{"id": "r01144", "scenario": "scn_co_003", "text": "Please cancel quickly so I can place the corrected order.", "topic": "cancel_order", "mood": "negative"}
+{"id": "r00206", "scenario": "scn_pf_011", "text": "UPI भुगतान असफल हुआ, खाते से कोई राशि नहीं कटी।", "topic": "payment_failed", "mood": "neutral"}
+{"id": "r02882", "scenario": "scn_fb_010", "text": "Packaging theek thi, tracking updates thode timely bhejo.", "topic": "feedback_or_other", "mood": "neutral"}
+{"id": "r00634", "scenario": "scn_od_002", "text": "Mera order late hai, agent arrival ka updated estimate chahiye.", "topic": "order_delay", "mood": "negative"}
+{"id": "r01695", "scenario": "scn_li_015", "text": "The bank login verification fails repeatedly during an urgent payment.", "topic": "login_issue", "mood": "negative"}
+{"id": "r02367", "scenario": "scn_nr_014", "text": "Recharge success ke baad network quality normal nhi rahi.", "topic": "network_or_recharge_issue", "mood": "negative"}
+{"id": "r00921", "scenario": "scn_wd_002", "text": "Ordered container se different size deliver hua, exchange kese hoga?", "topic": "wrong_or_damaged_item", "mood": "neutral"}

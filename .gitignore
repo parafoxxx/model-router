@@ -1,7 +1,3 @@
 .env
 __pycache__/
-*.pdf
-Screenshot*
-LEARN.md
-VIDEO_SCRIPT.md
-LEARN.html
+*.parquet

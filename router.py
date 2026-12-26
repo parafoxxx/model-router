@@ -154,9 +154,11 @@ def route_v3(prompt, job):
 
 def route_v2(prompt, job):
     """Version 2: use the job tag when there is one (free). Pay for Prism only when there isn't."""
-    if job in CFG["jobs"]["cheap"]:
+    # One request can hold several jobs, such as "extraction+summary". The hardest known job picks the model.
+    jobs = [part.strip() for part in (job or "").split("+")]
+    if all(part in CFG["jobs"]["cheap"] for part in jobs):
         return CHEAP, f"known simple job: {job}", dict(NO_CHECK)
-    if job in CFG["jobs"]["middle"]:
+    if any(part in CFG["jobs"]["middle"] for part in jobs):
         return MIDDLE, f"known harder job: {job}", dict(NO_CHECK)
     info, t = ask_prism(prompt), CFG["thresholds"]
     if info["error"]:

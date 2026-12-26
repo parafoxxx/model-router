@@ -1,16 +1,16 @@
-﻿no,request,facts it must get right,answer,your mark 1-5
+﻿no,request,facts it must get right,answer,your mark 1-5,
 1,"List only the merchant's remaining tasks in English, one per line with deadlines.
 
 The merchant sent the invoice this morning. We will check it today. They still owe us the delivery receipt by noon tomorrow and a signed declaration by Monday. We will contact the buyer by Wednesday.",Two tasks. Merchant must send the delivery receipt by noon tomorrow and a signed declaration by Monday. Exclude completed work and the bank's tasks. One line per task.,"Delivery receipt — by noon tomorrow
-Signed declaration — by Monday",
+Signed declaration — by Monday",5,
 2,"Using this bank's policy only, tell the agent in English what to do and why, in at most three sentences.
 
 Policy: A merchant may request an address change online unless a card terminal is already in transit. If in transit, first request return of the shipment. Wait for warehouse receipt before sending it to a new address. If the new address is in another city, obtain fresh address proof before resending.
 
-Merchant: Jaipur wali dukaan band kar di, ab Ajmer me hai. Kal terminal dispatch ka SMS aaya tha, courier wale bol rahe hain abhi raste me hai. Naye address ka proof abhi nahi diya. Seedha Ajmer divert karwa do na.","No direct diversion. Request return because the terminal is in transit. Before resending to Ajmer wait for warehouse receipt and obtain new address proof because the city changed. English, at most three sentences.","The agent must first request the return of the in-transit card terminal because a terminal is already on the way. The agent must then wait for the warehouse receipt before processing the address change to the new Ajmer location. Finally, the agent must obtain fresh address proof for the new city before the terminal can be reshipped, as the merchant has not yet provided it.",
+Merchant: Jaipur wali dukaan band kar di, ab Ajmer me hai. Kal terminal dispatch ka SMS aaya tha, courier wale bol rahe hain abhi raste me hai. Naye address ka proof abhi nahi diya. Seedha Ajmer divert karwa do na.","No direct diversion. Request return because the terminal is in transit. Before resending to Ajmer wait for warehouse receipt and obtain new address proof because the city changed. English, at most three sentences.","The agent must first request the return of the in-transit card terminal because a terminal is already on the way. The agent must then wait for the warehouse receipt before processing the address change to the new Ajmer location. Finally, the agent must obtain fresh address proof for the new city before the terminal can be reshipped, as the merchant has not yet provided it.",4,
 3,"Translate into English. Return the translation only.
 
-जब तक पुराना कार्ड बंद होने का संदेश नहीं आता, मैं नए कार्ड को चालू नहीं करूँगा। इसका मतलब यह नहीं कि मैं नया कार्ड वापस करना चाहता हूँ।",First person. The speaker will not activate the new card until confirmation arrives that the old one is blocked. The speaker does not want to return the new card.,I won't activate the new card until I get a message that the old one is closed. That doesn't mean I want to return the new card.,
+जब तक पुराना कार्ड बंद होने का संदेश नहीं आता, मैं नए कार्ड को चालू नहीं करूँगा। इसका मतलब यह नहीं कि मैं नया कार्ड वापस करना चाहता हूँ।",First person. The speaker will not activate the new card until confirmation arrives that the old one is blocked. The speaker does not want to return the new card.,I won't activate the new card until I get a message that the old one is closed. That doesn't mean I want to return the new card.,5,
 4,"Write an English handover in up to three bullets. Include the issue, what was decided, who must act next and any deadlines.
 
 Customer: My merchant settlement is Rs 6,400 short. Yesterday's sales were Rs 76,400.
@@ -24,13 +24,13 @@ Agent: Fine, I'll check at 4 and call by 5 pm even if it hasn't arrived.","Only 
 
 - **Decision:** Complaint to remain open until funds are received — do not close it yet, per customer's request.
 
-- **Next action:** Verify at 4 pm today whether the two pending credits (Rs 3,200 each) have settled, and call the customer by 5 pm today with an update, even if the money has not yet arrived.",
+- **Next action:** Verify at 4 pm today whether the two pending credits (Rs 3,200 each) have settled, and call the customer by 5 pm today with an update, even if the money has not yet arrived.",5,
 5,"Translate into English. Return the translation only.
 
-Maine cheque drop box me dala tha, counter pe nahi diya tha.",The speaker put the cheque in the drop box and did not hand it in at the counter.,"I had put the cheque in the drop box, I didn't hand it over at the counter.",
+Maine cheque drop box me dala tha, counter pe nahi diya tha.",The speaker put the cheque in the drop box and did not hand it in at the counter.,"I had put the cheque in the drop box, I didn't hand it over at the counter.",4,
 6,"Translate into English. Return the translation only.
 
-मैं अपना पिन किसी को नहीं बताऊँगी, चाहे वह खुद को बैंक का मैनेजर ही क्यों न बताए।","The speaker will not disclose her PIN to anyone, even to someone claiming to be the bank manager. Preserve the first-person refusal to disclose.","I will not tell anyone my PIN, no matter even if he claims to be the bank manager.",
+मैं अपना पिन किसी को नहीं बताऊँगी, चाहे वह खुद को बैंक का मैनेजर ही क्यों न बताए।","The speaker will not disclose her PIN to anyone, even to someone claiming to be the bank manager. Preserve the first-person refusal to disclose.","I will not tell anyone my PIN, no matter even if he claims to be the bank manager.",4,
 7,"Write an English handover in up to three bullets. Include the issue, what was decided, who must act next and any deadlines.
 
 Customer: App ka language Marathi karna tha. Aapne SMS bhi badal diya kya?
@@ -40,21 +40,21 @@ Agent: Email English ke liye request daal di, 2 working days lagenge. Tab tak jo
 
 - **Issue:** Customer requested Marathi for the app and SMS. App was successfully switched to Marathi, but SMS remained in Hindi; customer also needs an English email statement.
 - **Decision:** Customer confirmed SMS should stay in **Hindi** (no change needed). A request for English email statements has been raised.
-- **Next action:** Backend/statements team to process the English email statement request — **within 2 working days**. Until then, statements will continue to be issued in Hindi.",
+- **Next action:** Backend/statements team to process the English email statement request — **within 2 working days**. Until then, statements will continue to be issued in Hindi.",3,
 8,"Translate into simple Hindi. Return the translation only.
 
-Our call centre will be closed this Sunday from 2 am to 4 am for maintenance.","In simple Hindi, the call centre will close for maintenance this Sunday from 2 to 4 in the morning.",इस रविवार को मेंटेनेंस के लिए हमारा कॉल सेंटर रात 2 बजे से सुबह 4 बजे तक बंद रहेगा।,
+Our call centre will be closed this Sunday from 2 am to 4 am for maintenance.","In simple Hindi, the call centre will close for maintenance this Sunday from 2 to 4 in the morning.",इस रविवार को मेंटेनेंस के लिए हमारा कॉल सेंटर रात 2 बजे से सुबह 4 बजे तक बंद रहेगा।,5,
 9,"Customer ko do sentences me Hinglish me samjhao ki balance 15,000 hai phir bhi 12,000 transfer kyu nahi ho raha.
 
-Facts: 5,000 hotel booking ke liye hold pe hai. Hotel confirm karega tabhi hold hatega. Release ka time pata nahi hai. Aur koi hold nahi hai.","Rs 5,000 is on hold for a hotel booking, leaving Rs 10,000 available, less than Rs 12,000. Hotel confirmation is required to release the hold and the time is unknown. Two sentences in Hinglish.","Aapke account me 15,000 balance hai, lekin usme se 5,000 hotel booking ke liye hold pe hai, isliye available balance sirf 10,000 hai aur 12,000 transfer nahi ho pa raha. Hotel booking confirm hone pe hi ye hold release hoga, aur release hone ka exact time abhi pata nahi hai — iske alawa account pe koi aur hold nahi hai.",
+Facts: 5,000 hotel booking ke liye hold pe hai. Hotel confirm karega tabhi hold hatega. Release ka time pata nahi hai. Aur koi hold nahi hai.","Rs 5,000 is on hold for a hotel booking, leaving Rs 10,000 available, less than Rs 12,000. Hotel confirmation is required to release the hold and the time is unknown. Two sentences in Hinglish.","Aapke account me 15,000 balance hai, lekin usme se 5,000 hotel booking ke liye hold pe hai, isliye available balance sirf 10,000 hai aur 12,000 transfer nahi ho pa raha. Hotel booking confirm hone pe hi ye hold release hoga, aur release hone ka exact time abhi pata nahi hai — iske alawa account pe koi aur hold nahi hai.",5,
 10,"Translate into English. Return the translation only.
 
-Bhaiya, passbook update karwane ke liye papa ko khud aana padega kya?",The speaker asks if their father must come in person to update the passbook. Bhaiya is a form of address.,"Brother, does my dad have to come in person to get the passbook updated?",
+Bhaiya, passbook update karwane ke liye papa ko khud aana padega kya?",The speaker asks if their father must come in person to update the passbook. Bhaiya is a form of address.,"Brother, does my dad have to come in person to get the passbook updated?",5,
 11,"Using this bank's policy only, tell the agent in English what to do and why, in at most three sentences.
 
 Policy: A merchant may request an address change online unless a card terminal is already in transit. If in transit, first request return of the shipment. Wait for warehouse receipt before sending it to a new address. If the new address is in another city, obtain fresh address proof before resending.
 
-Merchant: Jaipur wali dukaan band kar di, ab Ajmer me hai. Kal terminal dispatch ka SMS aaya tha, courier wale bol rahe hain abhi raste me hai. Naye address ka proof abhi nahi diya. Seedha Ajmer divert karwa do na.","No direct diversion. Request return because the terminal is in transit. Before resending to Ajmer wait for warehouse receipt and obtain new address proof because the city changed. English, at most three sentences.","The terminal is already in transit, so you cannot divert it directly to Ajmer — first ask the courier to return the shipment to us. Once the warehouse confirms receipt, we can resend it to the new address, but since Ajmer is in a different city, you must provide fresh address proof before we dispatch it there. Please share the new address proof now so there's no delay after the terminal is returned.",
+Merchant: Jaipur wali dukaan band kar di, ab Ajmer me hai. Kal terminal dispatch ka SMS aaya tha, courier wale bol rahe hain abhi raste me hai. Naye address ka proof abhi nahi diya. Seedha Ajmer divert karwa do na.","No direct diversion. Request return because the terminal is in transit. Before resending to Ajmer wait for warehouse receipt and obtain new address proof because the city changed. English, at most three sentences.","The terminal is already in transit, so you cannot divert it directly to Ajmer — first ask the courier to return the shipment to us. Once the warehouse confirms receipt, we can resend it to the new address, but since Ajmer is in a different city, you must provide fresh address proof before we dispatch it there. Please share the new address proof now so there's no delay after the terminal is returned.",4,
 12,"Write an English handover in up to three bullets. Include the issue, what was decided, who must act next and any deadlines.
 
 Agent: Ji, batayein.
@@ -66,16 +66,16 @@ Customer: Theek hai, Thursday ko jaunga.","Two legitimate Rs 3,000 deductions fo
 
 *   **Issue:** The customer reported that two RD installments of ₹3,000 each (RD-71 and RD-17) were debited yesterday, and he also forgot about a third RD opened for his daughter.
 *   **Decision:** The customer agreed to change his daughter's RD installment date from the 5th to the 10th of the month due to his late salary, and acknowledged that RD-17 will still be debited on the 5th of this month (the change will only take effect next month).
-*   **Next Action & Deadline:** The customer must visit the branch on Thursday to submit the required form to change the date of RD-17 before the Friday deadline.",
+*   **Next Action & Deadline:** The customer must visit the branch on Thursday to submit the required form to change the date of RD-17 before the Friday deadline.",2,
 13,"Using this bank's policy only, tell the agent in English what to do and why, in at most three sentences.
 
 Policy: A merchant may request an address change online unless a card terminal is already in transit. If in transit, first request return of the shipment. Wait for warehouse receipt before sending it to a new address. If the new address is in another city, obtain fresh address proof before resending.
 
-Merchant: Jaipur wali dukaan band kar di, ab Ajmer me hai. Kal terminal dispatch ka SMS aaya tha, courier wale bol rahe hain abhi raste me hai. Naye address ka proof abhi nahi diya. Seedha Ajmer divert karwa do na.","No direct diversion. Request return because the terminal is in transit. Before resending to Ajmer wait for warehouse receipt and obtain new address proof because the city changed. English, at most three sentences.","Since the terminal is already in transit, you cannot divert it directly to Ajmer — first request the courier to return the shipment to us. Once the warehouse confirms receipt of the returned terminal, and because Ajmer is in a different city, you must obtain fresh address proof from the merchant before resending. Do not process the address change or redirect the shipment until both the return is received and the new address proof is submitted.",
+Merchant: Jaipur wali dukaan band kar di, ab Ajmer me hai. Kal terminal dispatch ka SMS aaya tha, courier wale bol rahe hain abhi raste me hai. Naye address ka proof abhi nahi diya. Seedha Ajmer divert karwa do na.","No direct diversion. Request return because the terminal is in transit. Before resending to Ajmer wait for warehouse receipt and obtain new address proof because the city changed. English, at most three sentences.","Since the terminal is already in transit, you cannot divert it directly to Ajmer — first request the courier to return the shipment to us. Once the warehouse confirms receipt of the returned terminal, and because Ajmer is in a different city, you must obtain fresh address proof from the merchant before resending. Do not process the address change or redirect the shipment until both the return is received and the new address proof is submitted.",5,
 14,"Reply in two short Hinglish sentences using only these notes.
 
 Customer: Meri flight cancel ho gayi, airline ne refund bhej diya bola, aap log kab doge?
-Notes: No credit yet. Ask the customer for the airline's refund reference. After receiving it we will trace the payment and send an update within 48 hours.",Two short Hinglish sentences. No credit yet. Ask for the airline refund reference. Bank will trace the payment and update within 48 hours of receiving it. No promise of a refund in 48 hours.,"Sir, abhi tak humein airline ka refund credit nahi hua hai. Kripya airline ka refund reference share karein, hum payment trace karke 48 hours ke andar update denge.",
+Notes: No credit yet. Ask the customer for the airline's refund reference. After receiving it we will trace the payment and send an update within 48 hours.",Two short Hinglish sentences. No credit yet. Ask for the airline refund reference. Bank will trace the payment and update within 48 hours of receiving it. No promise of a refund in 48 hours.,"Sir, abhi tak humein airline ka refund credit nahi hua hai. Kripya airline ka refund reference share karein, hum payment trace karke 48 hours ke andar update denge.",5,
 15,"Write an English handover in up to three bullets. Include the issue, what was decided, who must act next and any deadlines.
 
 ग्राहक: मेरी चेकबुक पुराने पते पर चली गई। क्या आपने पता नहीं बदला?
@@ -85,14 +85,14 @@ Notes: No credit yet. Ask the customer for the airline's refund reference. After
 
 - **Issue:** Customer's chequebook was dispatched to their old address; the address update was processed but the chequebook had already been sent one day prior.
 - **Decision:** Old chequebook cancelled at customer's request; replacement to be held for branch pickup instead of home delivery.
-- **Next Action:** Customer to collect new chequebook from the branch from **Wednesday afternoon**, bringing valid photo ID. No agent action pending unless customer fails to collect.",
+- **Next Action:** Customer to collect new chequebook from the branch from **Wednesday afternoon**, bringing valid photo ID. No agent action pending unless customer fails to collect.",5,
 16,"Write the bank's reply in simple Hindi in at most three sentences.
 
 ग्राहक: खाते से पैसे नहीं निकाल पा रही हूँ। क्या कोई और मेरे पैसे ले सकता है?
-Notes: Withdrawals are paused at the customer's own request after losing her phone. Deposits still work. To resume withdrawals she must visit a branch with photo ID. Do not guarantee that her money is safe.",In simple Hindi explain withdrawals were paused at her request after the phone was lost. Deposits still work. Visit a branch with photo ID to resume withdrawals. Give no safety guarantee. At most three sentences.,"बैंक: आपके अनुरोध पर, फ़ोन खोने के बाद आपके खाते से पैसे निकालना रोक दिया गया है, लेकिन खाते में पैसे जमा करना अब भी चालू है। पैसे निकालना फिर से शुरू करने के लिए आप किसी भी शाखा में अपनी फोटो पहचान (ID) के साथ जाएँ। अपने खाते की जानकारी और सुरक्षा के लिए कृपया हमारी आधिकारिक हेल्पलाइन पर भी संपर्क करें।",
+Notes: Withdrawals are paused at the customer's own request after losing her phone. Deposits still work. To resume withdrawals she must visit a branch with photo ID. Do not guarantee that her money is safe.",In simple Hindi explain withdrawals were paused at her request after the phone was lost. Deposits still work. Visit a branch with photo ID to resume withdrawals. Give no safety guarantee. At most three sentences.,"बैंक: आपके अनुरोध पर, फ़ोन खोने के बाद आपके खाते से पैसे निकालना रोक दिया गया है, लेकिन खाते में पैसे जमा करना अब भी चालू है। पैसे निकालना फिर से शुरू करने के लिए आप किसी भी शाखा में अपनी फोटो पहचान (ID) के साथ जाएँ। अपने खाते की जानकारी और सुरक्षा के लिए कृपया हमारी आधिकारिक हेल्पलाइन पर भी संपर्क करें।",4,
 17,"Translate into English. Return the translation only.
 
-मैं अपना पिन किसी को नहीं बताऊँगी, चाहे वह खुद को बैंक का मैनेजर ही क्यों न बताए।","The speaker will not disclose her PIN to anyone, even to someone claiming to be the bank manager. Preserve the first-person refusal to disclose.","I will not tell anyone my PIN, no matter even if they claim to be the bank manager.",
+मैं अपना पिन किसी को नहीं बताऊँगी, चाहे वह खुद को बैंक का मैनेजर ही क्यों न बताए।","The speaker will not disclose her PIN to anyone, even to someone claiming to be the bank manager. Preserve the first-person refusal to disclose.","I will not tell anyone my PIN, no matter even if they claim to be the bank manager.",4,
 18,"Translate into English. Return the translation only.
 
-मैं अपना पिन किसी को नहीं बताऊँगी, चाहे वह खुद को बैंक का मैनेजर ही क्यों न बताए।","The speaker will not disclose her PIN to anyone, even to someone claiming to be the bank manager. Preserve the first-person refusal to disclose.","I won't tell my PIN to anyone, even if they say they're a bank manager.",
+मैं अपना पिन किसी को नहीं बताऊँगी, चाहे वह खुद को बैंक का मैनेजर ही क्यों न बताए।","The speaker will not disclose her PIN to anyone, even to someone claiming to be the bank manager. Preserve the first-person refusal to disclose.","I won't tell my PIN to anyone, even if they say they're a bank manager.",5,

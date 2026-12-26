@@ -1,7 +1,6 @@
 """Check the AI judge against a person. Give the reviewer only the CSV.
   python handmark.py make results/heldout_v3_XXXX.jsonl   writes handmark_v3.csv
-  python handmark.py check --v3                           compares marks with the judge
-Earlier logs use handmark.csv and 'python handmark.py check'."""
+  python handmark.py check --v3                           compares marks with the judge"""
 import argparse, csv, json, random
 from pathlib import Path
 from router import HERE

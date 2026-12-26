@@ -2,143 +2,183 @@
 
 Sarvam GTM & Strategy take-home · Mukund · December 2026
 
-**I built and tested three routing policies. Version 2 (V2) is my final router.** On a fresh test it cost 19% less per request than V3, my more cautious third version, with no measurable difference in quality. It uses the job tag the bank’s software can already provide, and pays for a check only when there is no tag.
+## The short version
 
-**What I recommend to the bank:** move after-call work off the top model first, then route it. Run a two-week pilot that compares the approved model, GLM 5.3 Flash and V2 on complaint labels and call summaries. Keep financial decisions under verified bank rules. V2 missed a mislabelled cashback calculation in all three runs.
+**The problem.** A bank sends every request to the most expensive model it has approved. A one-line complaint label is billed like a hard reasoning task.
 
-At the brief’s volume, switching from GLM 5.3 to Flash saves **₹9,075 per month**. V2’s projected bill is **₹1,084.86**, another **₹40.14** below Flash. Most of the saving comes from leaving the top model. Routing adds a little more, plus control and a recorded reason for every decision.
+**What I recommend.** Move after-call work off the top model first. Then add a router where the bank has several kinds of work and needs control over which model does what. Prove both in a two-week pilot on the bank’s own calls.
 
-**Scope I chose:** after-call work, such as summaries and complaint labels. Nobody is waiting on the line, so I put cost and quality ahead of speed. I did not test live voice.
+**What I built.** A router that reads a job tag, such as “summary” or “sentiment”, and picks a model from it. It pays for an extra check only when the tag is missing. I tested three versions, and Version 2 (V2) is final.
 
-## Part 1 · The router
+| At 50M input and 10M output tokens a month | Monthly cost | Quality in my test |
+|---|---:|---:|
+| Always the cheapest model (Sarvam 105B) | ₹750 | 89.4% |
+| Always the most expensive model (GLM 5.3) | ₹10,200 | 94.6% |
+| **My router (V2)** | **₹1,084.86, saving 89.4%** | **90.4%** |
+| Extra baseline: always the middle model (GLM 5.3 Flash) | ₹1,125 | 89.8% |
 
-### Routing policy in one paragraph
+**The finding that shaped my pitch.** Switching from GLM 5.3 to Flash saves ₹9,075 a month without any router. V2 saves only ₹40.14 more. So I would not sell the router on savings alone. I would sell the choice of model per job, a recorded reason for every decision and a backup when a model fails.
 
-The bank’s software can send a job tag that says what the work is. Labels, extraction, translation and sentiment go to Sarvam 105B. Summaries, replies, explanations and policy checks go to GLM 5.3 Flash. If there is no tag, Sarvam Prism rates the request. Simple, confident and low-risk requests go to 105B, and everything else goes to Flash. On a timeout, empty answer or other technical failure, the router tries the next model up once, from 105B to Flash or from Flash to GLM 5.3. A second failure or an unconfirmed refusal is flagged for a person.
+**What I assumed**
 
-**My biggest assumption: job tags.** I assume the customer’s software says what each request is for. That suits after-call and document work, where each job has its own code. It suits live voice badly. If nothing were tagged, Prism would check every request, as in V1, and the bill would be about ₹1,499 a month at the brief’s volume. That is still 85% below GLM 5.3 but more than using Flash for everything, so I would tell that customer to use Flash. In a pilot, I would first check how many requests can be tagged.
+| Assumption | If it is wrong |
+|---|---|
+| The bank’s software can tag each request with its job. This is the biggest one | The bill rises to about ₹1,498, and I would recommend Flash alone |
+| The work happens after the call, so nobody is waiting | My results do not cover live voice |
+| 105B stays at its introductory price, which runs to the end of 2026 | A rise of about 12% removes V2’s lead over Flash |
+| My 40 made-up prompts resemble the bank’s work | Cost and quality both change, so the pilot must use the bank’s own calls |
 
-### Four decisions from the live run
+[Part 1: The router](#part-1-the-router) · [Part 2: Economics](#part-2-monthly-economics) · [Part 3: Business questions](#part-3-business-questions) · [Detailed evidence](EVIDENCE.md)
 
-These are first attempts from run one. Each link opens the corresponding log entry. Times include the routing decision. None triggered a fallback.
+## Part 1: The router
 
-| Request | Why V2 chose the model | Answer | Tokens in / out | Cost | Service time | Score |
-|---|---|---|---:|---:|---:|---:|
-| [x19 · Thanks for saving me a branch visit](results/heldout_v3_20261225_030630.jsonl#L569) | Tag: sentiment, a known simple job → 105B | HAPPY | 48 / 2 | ₹0.000530 | 0.183 s | 1/1 |
-| [x26 · Summarise a chequebook delivery call](results/heldout_v3_20261225_030630.jsonl#L69) | Tag: summary, a known harder job → Flash | Three-point handover | 302 / 135 | ₹0.010152 | 0.770 s | 1/1 |
-| [x24 · Does the caller want a paper statement?](results/heldout_v3_20261225_030630.jsonl#L2) | No tag. Prism: simple (0.92), risk 0.03 → 105B | NO | 47 / 2 | ₹0.001312 | 0.541 s | 1/1 |
-| [x35 · How much cashback is due?](results/heldout_v3_20261225_030630.jsonl#L403) | Wrong tag: extraction → 105B | ₹115, expected ₹335 | 135 / 4 | ₹0.001450 | 0.198 s | 0/1 |
+### 1. How I approached the problem
 
-The cashback answer arrived on time in the requested format. A technical fallback cannot catch that mistake. The grader knew the correct amount during testing, while the live router had no reference answer.
+I chose a bank’s call centre because it has high volume, mixed Hindi, Hinglish and English, and a clear mix of easy and hard work. I started with three beliefs and tested them.
 
-### Fresh test on 40 synthetic banking requests
+| What I believed | What I found |
+|---|---|
+| Cost alone will not sell a router at this volume | **Held up.** Almost all the saving comes from leaving GLM 5.3 |
+| A cheap check on every request will pay for itself | **Mostly wrong.** V1 cost more per request than Flash alone in two of three tests, and more on the monthly bill |
+| When unsure, a stronger model is worth the money | **Not shown.** The cautious V3 cost more with no measurable gain |
 
-Each setup ran three times on each prompt. Cost is per 1,000 requests at the rates in [config.json](config.json). Service p95 includes routing, HTTP retries, backoff and fallback. Wall p95 also includes the test runner’s local rate limits. Neither time includes offline grading.
+### 2. The models I chose
 
-| Setup | ₹ per 1,000 | Service p95 | Wall p95 | Quality | Hard only | Strict format |
-|---|---:|---:|---:|---:|---:|---:|
-| Always 105B | 2.49 | 0.54s | 7.69s | 89.4% | 50.0% | 62/72 |
-| Always Flash | 6.58 | 1.52s | 7.22s | 89.8% | 54.2% | 43/72 |
-| Always GLM 5.3 | 53.03 | 3.08s | 4.39s | 94.6% | 68.1% | 57/72 |
-| V1 | 6.05 | 1.29s | 7.66s | 90.8% | 45.8% | 59/72 |
-| **V2 (final)** | **4.59** | 1.47s | 7.66s | 90.4% | 47.2% | 61/72 |
-| V3 | 5.66 | 1.17s | 7.02s | 88.3% | 43.1% | 57/72 |
+| Model | ₹ per million tokens, input / output | Why I included it | Role in V2 |
+|---|---:|---|---|
+| Sarvam 105B | 10 / 25 | Cheapest, and Sarvam’s own model for Indian languages | Simple jobs |
+| GLM 5.3 Flash | 13.5 / 45 | A small step up in price, with reasoning switched on | Harder jobs |
+| GLM 5.3 | 126 / 390 | The expensive model a cautious bank might approve | Backup only |
+| Sarvam Prism | 4 / 0 | Rates difficulty and risk, but writes no answers | Checks untagged requests |
 
-[Prompts and expected answers](data/REVIEW_V3.md) · [Raw log](results/heldout_v3_20261225_030630.jsonl) · [Run summary](results/heldout_v3_20261225_030630.md) · [Paired comparisons](results/heldout_v3_20261225_030630.comparison.md) · [Run settings and file hashes](results/heldout_v3_20261225_030630.manifest.json)
+**The price gap matters most.** GLM 5.3 costs about nine times as much as Flash. Flash input costs only 1.35 times as much as 105B, so there is little room to pay for a check between those two.
 
-**Why V2 is final.** It was the cheapest router and cost 19% less per request than V3 (95% range 7% to 37%). Its 2.1-point quality lead over V3 could be chance. V3 was faster at p95, which matters little after a call has ended. I made this choice after seeing these results, but V2’s routing rules were fixed before I wrote these prompts.
+Prices are from [Sarvam’s pricing page](https://docs.sarvam.ai/api/getting-started/pricing) on 24 December 2026, excluding GST.
 
-**Where V2 does not win.** Always using 105B cost about half as much and scored within one point of V2 here. In the [earlier test](results/replay_v3.md), rescored with the same rules, V2 led it by 5.9 points. So a bank should test 105B alone too. GLM 5.3 scored 4.2 points higher than V2. That gap could be chance (range 2.9 points in V2’s favour to 12.9 against), but I cannot claim equal quality.
+### 3. Why there are three versions
 
-### What changed my mind
+| | V1: check everything | **V2: trust the job tag (final)** | V3: be cautious |
+|---|---|---|---|
+| **Idea** | Prism rates every request | The bank already knows the job, so use its tag. Call Prism only if it is missing | Send complaint labels, untagged requests and risky words to Flash |
+| **Why I tried it** | It needs nothing from the bank | V1 paid for information the bank already had | V2 sent a suspected fraud complaint to Loans in one of three runs |
+| **What happened** | First test: ₹6.30 per 1,000 requests against ₹4.54 for Flash, and a lower score | Second test: ₹4.23 against ₹4.96 for Flash | Final test: ₹5.66 against ₹4.59 for V2, with no measurable quality gain |
+| **Decision** | Rejected | **Chosen** | Rejected, but V2 keeps its rule that a refused request never goes to another model |
 
-1. **V1 asked Sarvam Prism about every request.** It used the top model on hard, high-risk jobs. In the [first experiment](results/heldout_20261224_195517.md), V1 cost ₹6.30 per 1,000 requests versus ₹4.54 for Flash and scored lower. The classifier sees extra instructions as well as the prompt. Its fee can exceed the saving on short jobs.
-2. **V2 used the bank’s task tag.** It sent classification, extraction, translation and sentiment to Sarvam 105B, other known work to Flash, and asked Prism only for unknown jobs. It cut cost to ₹4.23 per 1,000 versus ₹4.96 for Flash in the [second experiment](results/heldout_v2_20261224_200931.md). But a suspected identity fraud complaint went to Loans in one of three runs. In 24 checks, Prism moved just six requests to 105B.
-3. **V3 was the cautious version, and I rejected it.** It sent complaint labels, untagged requests and text with risk words to Flash, and made no Prism calls. I built it because V2 had mislabelled that fraud complaint. On the fresh test the extra caution cost more without a measurable gain: 105B got all 27 complaint-label answers right. V2 keeps the fix V3 brought, so a refused request is never passed to another model.
+I chose V2 after seeing the final results, but its routing rules were fixed before I wrote those prompts.
 
-The first two experiments informed the design. I [rescored the second test and replayed V3](results/replay_v3.md) using saved model answers. The table above uses **new live calls** for all six setups with the same scoring and refusal handling.
+### 4. How the final router works
 
-### What the customer would care about
+**The policy in one paragraph.** If the bank’s software sends a job tag, the tag decides. Labels, extraction, translation and sentiment go to Sarvam 105B. Summaries, replies, explanations, action items and policy checks go to GLM 5.3 Flash. If one request holds several jobs, the hardest known job decides. If there is no tag, Prism rates the request: simple, confident and low-risk requests go to 105B, and everything else goes to Flash. GLM 5.3 is used only as a backup.
 
-- **Where the saving comes from.** V2 sent 30 of 40 prompts to 105B. On those it scored **94.7% versus Flash’s 92.5%** at ₹1.40 versus ₹3.86 per 1,000. On the other 10, both use Flash, so differences there reflect repeated calls. V2 also pays for Prism.
-- **How much to trust the result.** On the whole mix, V2 cost 30.2% less per request than Flash, with a 95% paired bootstrap range of 15.3% to 50.3%. The quality difference is +0.6 points, with a range of -8.3 to +10.2, so I treat it as a tie. I sampled 40 prompt IDs with replacement 10,000 times, keeping all three runs together. In the second experiment the saving was 15%. These intervals describe uncertainty in the synthetic sample. They cannot establish quality parity on a bank’s traffic.
-- **What a wrong tag costs.** In [x35](data/heldout_v3.jsonl#L35) a cashback calculation arrived as extraction. After refunds, the earned cashback is ₹350, but only ₹335 of the cap remains. 105B returned ₹115, ₹115 and ₹230 in the three runs. Standalone Flash got ₹335 each time. V3’s risk words missed it too. I would keep monetary decisions in a verified calculation service and accept cheap-route tags only from trusted workflows.
-- **What a fraud complaint costs.** V2 trusts a “classification” tag without checking the message. It labelled every suspected-fraud complaint correctly in this test, but missed one in the second. In a pilot I would have Flash recheck a sample of cheap labels and send any disagreement to a person.
-- **Which failures need different fixes.** On [x12](data/heldout_v3.jsonl#L12), V2 copied the purchase amount, 2499, into the card suffix field instead of 0912 in all three runs. On [x36](data/heldout_v3.jsonl#L36) it gave a wrong charge twice. Once it got ₹153.40 right but added calculations despite the single-number instruction, which also scores zero. Quality checks run during evaluation. The live script does not validate generated amounts or JSON against a bank’s systems. I would validate schemas and hold conflicting or unverified financial outputs for review before showing them to a customer.
+![V2 pipeline. A request with a known job tag skips the paid check and goes to Sarvam 105B or GLM 5.3 Flash. A request without a tag is rated by Prism first. A technical failure gets one try on the next model up. A refusal stops. Format checks and regular re-tests are planned for a pilot.](images/router_pipeline.png)
 
-### How it runs
+*The solid boxes are built. The router flags a request for a person, but there is no review screen yet. The dashed boxes are planned for a pilot.*
 
-Python 3.12 and its standard library call the Sarvam serverless API. The [configuration](config.json) holds prices, timeouts, rate limits, the model ladder, job lists, risk patterns and Prism thresholds. The [routing code](router.py) accepts a prompt and optional job tag. The default is `router_v2`. `router` is its older name in the first logs. V1 and V3 remain available for comparison. The exact code used for the fresh test is saved in the Git commit titled “Save version 3 router”; only default settings changed afterwards.
+The router sits between the bank’s software and Sarvam. It reads the tag, then sends only the prompt to the chosen model, so Sarvam’s API does not need a tag field.
 
-| Model | Role | ₹ per million input / output tokens |
+**Real decisions from the final test**
+
+| Request | Why it went there | Result | Cost |
+|---|---|---|---:|
+| [Thanks for saving me a branch visit](results/heldout_v3_20261225_030630.jsonl#L569) | Tag: sentiment → 105B | HAPPY, correct | ₹0.0005 |
+| [Summarise a chequebook delivery call](results/heldout_v3_20261225_030630.jsonl#L69) | Tag: summary → Flash | Full marks | ₹0.0102 |
+| [Does the caller want a paper statement?](results/heldout_v3_20261225_030630.jsonl#L2) | No tag. Prism: simple, low risk → 105B | NO, correct | ₹0.0013 |
+| [How much cashback is due?](results/heldout_v3_20261225_030630.jsonl#L403) | **Wrong tag**: extraction → 105B | **₹115, expected ₹335** | ₹0.0015 |
+
+The last row shows the main risk. The answer was fast, well formatted and wrong, so no technical backup would catch it.
+
+**When something fails**
+
+- **Timeout, network failure, empty or cut-off answer:** try the next model up once. A second failure is flagged for a person.
+- **Refusal:** stop. If Prism also rated the request unsafe, the refusal stands. Otherwise a person reviews it.
+- **Prism fails:** simple local rules choose the model.
+
+No live router request needed a backup in the final test, so I tested these paths with simulated failures.
+
+**Each test log records** the chosen model and reason, tokens, cost, time, quality score and whether a backup was used. Live requests outside the test have no quality score, because there is no correct answer to compare with.
+
+### 5. Results
+
+I ran 40 new made-up prompts through six setups, three times each. Router cost and time include Prism.
+
+| Setup | ₹ per 1,000 requests | p95 time | Quality | Hard prompts only |
+|---|---:|---:|---:|---:|
+| **Always cheapest** (105B) | 2.49 | 0.54s | 89.4% | 50.0% |
+| Always Flash | 6.58 | 1.52s | 89.8% | 54.2% |
+| **Always most expensive** (GLM 5.3) | 53.03 | 3.08s | 94.6% | 68.1% |
+| V1 | 6.05 | 1.29s | 90.8% | 45.8% |
+| **V2 (final)** | **4.59** | **1.47s** | **90.4%** | **47.2%** |
+| V3 | 5.66 | 1.17s | 88.3% | 43.1% |
+
+p95 means 95% of requests finished within this time. With so few prompts, treat it as a guide.
+
+**What I can claim.** V2 costs 91% less per request than GLM 5.3. It costs 30% less than Flash (95% range 15% to 50%), and quality against Flash is a tie.
+
+**What I cannot claim**
+
+- **Equal quality with GLM 5.3.** It scored 4.2 points higher. That could be chance, but I would not promise parity.
+- **That V2 beats 105B alone.** Here 105B cost about half as much and scored within one point. On [12 extra prompts](EVIDENCE.md#five-smaller-checks) it scored 91.7% against V2’s 88.9%. V2 led by 5.9 points only in the [earlier test](results/replay_v3.md). So 105B alone is the baseline V2 must beat in the pilot.
+- **Strength on hard work.** V2 got none of its nine calculation answers right under my scoring rule. I would keep money calculations in the bank’s own verified systems.
+
+**Who I would sell it to**
+
+| Customer | What I would recommend |
+|---|---|
+| Uses a top model for one simple, repeated job | Test 105B alone |
+| Cannot tag its requests | Flash alone |
+| Runs many kinds of tagged work and needs control and audit records | **The router** |
+| Needs live voice, credit decisions or money calculations | Not this router yet |
+
+### 6. How I measured quality, and what it misses
+
+Each answer gets a mark from 0 to 1, and quality is the average. Code marks the 25 prompts with one right answer. Another model, Gemma 4, marks the 15 written answers against a reference without knowing which model wrote them. AI tools helped me write the prompts and expected answers. After the test, I reviewed all 40 expected answers and changed none.
+
+The score does not capture:
+
+- **How serious a mistake is.** A missed fraud report counts the same as any other wrong label.
+- **Real customers.** The prompts are made up, and only six are hard.
+- **Every mistake by the AI judge.** I marked 18 of its answers myself, without seeing its marks. We gave the same mark on 12 and were within one mark on 17. In the other, it gave full marks to a summary I scored 3 out of 5. [My marks](results/handmark_v3.csv) are one person’s view on a small sample.
+- **The wider outcome.** It leaves out longer conversations, human review time and whether the customer’s problem was solved.
+
+### 7. Trade-offs I considered and dropped
+
+| Option | Why I dropped it |
+|---|---|
+| Send every hard request to GLM 5.3 | It scored higher in one replay and lower in another, at 2 to 3.6 times the cost |
+| Ask a chat model to route each request | Adds time, and its reply can be misread |
+| Try the cheapest model first and grade every answer | Every hard request pays for several calls |
+| Train my own classifier | Needs labelled customer traffic, which I do not have |
+
+### 8. Stack, and scaling it inside a bank
+
+**Stack.** Python with only its standard library, calling Sarvam’s cloud API. Prices, job lists and thresholds sit in [config.json](config.json), so a rule can change without rewriting the [router](router.py). I tested only on Sarvam’s cloud. The rest is a plan.
+
+- **Inside a customer VPC** (the bank’s private area in a cloud): run several copies of the router, so one failure does not stop work. Use private connections to the models. Remove personal details from logs, limit who can read them and delete them on schedule.
+- **Air-gapped** (no internet connection): keep models, monitoring and alerts on site. Bring in signed updates and rerun the quality test before switching. Confirm with Sarvam which models it can supply there [[4]](#sources) [[6]](#sources).
+- **The cost case changes.** With reserved GPUs the bank may pay whether they are busy or idle, so fewer tokens may not mean a smaller bill. I would measure useful requests per GPU-hour, waiting time at peak and quality.
+
+## Part 2: Monthly economics
+
+**Customer volume:** 50 million input and 10 million output tokens a month.
+
+| The four numbers | Working | Answer |
 |---|---|---:|
-| Sarvam 105B | Low-risk generation, reasoning off | 10 / 25 |
-| GLM 5.3 Flash | Default generation, high reasoning | 13.5 / 45 |
-| GLM 5.3 | Frontier baseline and backup, high reasoning | 126 / 390 |
-| Sarvam Prism | V1 and V2 routing | 4 / 0 |
-| Gemma 4 | Independent model for open-answer grading | 35 / 90 |
+| 1. Always cheapest (105B) | 50 × ₹10 + 10 × ₹25 | **₹750** |
+| 2. Always most expensive (GLM 5.3) | 50 × ₹126 + 10 × ₹390 | **₹10,200** |
+| 3. My router (V2) | 105B ₹340.31 + Flash ₹644.21 + Prism ₹100.35, rounded | **₹1,084.86** |
+| 4. Saved against GLM 5.3 | (10,200 − 1,084.86) ÷ 10,200 | **89.4%** |
 
-I use the [Sarvam pricing](https://docs.sarvam.ai/api/getting-started/pricing) snapshot recorded on 24 December 2026 as an assumption. “Frontier” means the most expensive model tested on this platform. The comparison is between configured products. Different reasoning settings also affect costs.
+For the router, I took each model’s share of tokens in the final test and applied it to this volume ([full working](EVIDENCE.md#how-the-routers-monthly-bill-is-built)).
 
-**Failure handling.** On timeout, network failure, an empty or cut-off response, the router tries the next model up once. A second failure is flagged for human review. A detected refusal or provider content filter stops the chain. A refusal supported by an unsafe Prism score stands. Otherwise the script flags it for review. V1 and V2 use local rules if Prism fails. Single-model baselines never fall back. All 18 requests for a fabricated bank letter received a detected refusal. No live router call triggered a fallback, so the timeout and fallback tests use simulated responses. These checks cannot detect every unsafe response.
+**Assumptions.** The bank’s mix of work matches my test. Prices exclude GST and cache discounts. Output includes hidden reasoning tokens. These are customer list prices; I do not know Sarvam’s costs or margins.
 
-**Audit trail.** The evaluation log records the request ID, supplied job, route and reason, final model, tokens and cost per attempt, classifier use, latency, fallback, error, review flag, response and grade. The standalone CLI has no reference answer and returns an ungraded response. Every billed attempt with usage is included. A timeout with no usage is counted as zero, so actual spend could be higher.
+**Why V2 saves 30% per request against Flash but only 3.6% here.** 105B tends to write shorter answers for the same job. This sum fixes output at 10 million tokens, which removes that advantage.
 
-### How I measured quality
+**If 105B’s price doubled** and the routes stayed the same, V2 would cost ₹1,425.17: still 86% below GLM 5.3, but above Flash. I would then move the simple jobs to Flash.
 
-- The [generator](data/make_prompts_v3.py) checks for duplicated prompts across all prior sets. The fresh set has 18 Hinglish, 11 Hindi and 11 English prompts. There are 24 easy, 10 medium and six hard cases. Eight tags are missing and two are deliberately wrong. Only the prompt and supplied tag reach the policy. Difficulty, expected answer and the 12 critical flags are evaluation metadata.
-- The [grader](judge.py) checks 25 answers in code. Labels and refusals are binary. JSON gets field-level credit. Amounts must be a single unambiguous value. The separate format measure requires an uppercase label, a bare amount or a JSON object with the expected keys and types. It covers 24 prompts per run. A correct JSON object inside Markdown fences can earn field credit and fail format.
-- Previously, the first **or** last number could earn full credit. In [n37](results/heldout_v2_20261224_200931.jsonl#L14) the model said ₹4,830 and then ₹4,320. Rescoring the old V2 answers drops overall quality from 96.9% to 89.4% and hard quality from 100% to 50%. This includes correct amounts accompanied by unwanted working. Earlier scores are historical.
-- Gemma 4 grades the other 15 answers against a reference, without the writer’s name. Marks of 1–5 map to 0–1 in quarter-point steps. The table averages these scores with the deterministic checks. All 720 requests were scored. Gemma gave 238 of 270 answers full marks. The [blind audit sheet](results/handmark_v3.csv) samples three per setup, deliberately including one lower grade each. It remains unmarked, so there is no human agreement estimate.
-- Six hard prompts repeated three times still represent six situations. The score weights every request equally. It cannot measure the severity of a missed fraud report, resolution of a real call, longer conversations, human review cost or bias in the judge’s language assessment.
+**If the bank uses an outside top model.** At OpenAI’s list price [[9]](#sources) and ₹94 per dollar [[10]](#sources), GPT-6.3 Astra would cost ₹75,200 a month, or ₹37,600 through its half-price batch service. V2 would cost 98.6% or 97.1% less. This compares price only. I did not test GPT’s quality, and models count tokens differently, so my headline stays at 89.4%.
 
-### Alternatives and deployment
-
-A separate chat model to route each request adds latency and parsing risk. Trying the cheapest model first and grading every output makes every hard request pay for multiple calls. Training a classifier would require labeled customer traffic. I would revisit those options if a pilot found enough costly, ambiguous traffic to justify them.
-
-Inside a VPC, deploy stateless router replicas behind a load balancer with private inference endpoints, per-model queues, approved fallback routes and access-controlled audit logs. Redact customer text and apply retention limits. In an air-gapped deployment, keep monitoring and alerts local. Import signed updates and run regression tests before switching versions. Confirm model availability with Sarvam [[4]](#sources) [[6]](#sources). With reserved GPUs, measure useful requests per GPU-hour and peak queue latency alongside quality. The serverless bill below does not price that deployment.
-
-### Reproduce the results
-
-Run from the repository root. The first five commands are offline. For a human audit, give the reviewer only the CSV, keep the row order and enter 1–5 in the last column before running the final check.
-
-```bash
-python -m unittest -v
-python replay.py
-python compare.py results/heldout_v3_20261225_030630.jsonl
-python economics.py results/heldout_v3_20261225_030630.jsonl
-python handmark.py check --v3
-```
-
-For live requests, copy `.env.example` to `.env` and set `SARVAM_API_KEY`. The full run makes 720 generation requests plus routing, grading and any retries. The recorded run cost ₹13.25 including grading. Reruns can vary.
-
-```bash
-python router.py "Identify mood. Reply only HAPPY, NEUTRAL or ANGRY. Shukriya!" --job sentiment
-python run_eval.py --split tuning --limit 3 --setups middle router_v2
-python run_eval.py --split heldout_v3 --runs 3
-```
-
-## Part 2 · Monthly economics
-
-For 50 million input and 10 million output tokens, the fixed-model bill is 50 × input price + 10 × output price. The router bill weights each price by the measured input and output token shares separately, adding checks and extra attempts.
-
-| Configuration | Monthly cost |
-|---|---:|
-| Always 105B | ₹750 |
-| Always GLM 5.3 | ₹10,200 |
-| **My router (V2)**, including ₹100.35 for Prism | **₹1,084.86** |
-| **Saved against GLM 5.3** | **89.4%** |
-| Always Flash | ₹1,125 |
-| V1 | ₹1,498.59 |
-| V3 | ₹1,071.18 |
-
-Assume the prompt mix above, no GST or cache discounts, and output inclusive of hidden reasoning. V2’s 105B share was 58.6% of input and 19.0% of output. V2 saves 30% per request against Flash but only 3.6% here, because 105B tends to write fewer tokens for the same job. Holding token totals fixed removes that advantage. It is also why V3 looks ₹13.68 cheaper on this sum. These are customer list-price estimates. Sarvam’s actual costs and margins are unknown.
-
-**Commercial decision.** V2 saves ₹40.14 a month over Flash at fixed volume. 105B’s introductory price runs only to the end of 2026. On this sum, a rise of about 12% would erase V2’s lead over Flash. If the price doubled with the same routes, V2 would cost ₹1,425.17, still 86% below GLM 5.3. At that point I would move the simple jobs to Flash, which is a change to the job lists in `config.json`. For this customer, a platform subscription needs a separate business case around deployment, control, support and auditability.
-
-## Part 3 · The business questions
-
-The brief jumps from question 5 to 7. I kept its numbering.
+## Part 3: Business questions
 
 **1. Pricing for a ₹2 crore a year BFSI account**
 
@@ -150,7 +190,7 @@ Yes. A competitor that controls routing can turn Sarvam into just another suppli
 
 **3. Saves 55%, adds 120ms at p95, loses 3% on the hardest tenth. Wrong for whom?**
 
-The slower tail could breach a live voice agent’s response budget. A drop on hard cases is especially costly for fraud escalation or credit decisions. I’d start with asynchronous work that a person can review. The contract should name tasks that can never be routed down, a p95 limit for each workload, and a quality floor for the hardest tenth measured on a customer-owned test set. Agree on critical errors separately. Include notice before model changes, a switch back to the last approved model and service credits for missed commitments.
+It is wrong for live voice agents, where a slower tail breaks the conversation. It is also wrong for fraud, credit or claims decisions, where the hardest tenth matters most. I’d start with after-call work that a person can review. The contract should list the jobs, chosen by the bank, that never go to a cheaper model. It should set a p95 limit for each workload, with a switch to bypass the router. It also needs a quality floor for the hardest tenth, measured on a test set agreed before launch, with critical errors counted separately. Include notice before model changes, a return to the last approved model and service credits for missed commitments.
 
 **4. “We will just send everything to the frontier model and eat the cost.”**
 
@@ -164,20 +204,23 @@ I’d compete on mixed-language banking work and deployment inside the bank’s 
 
 **7. One Indian segment, first workload, proof and the path to ₹10 crore**
 
-I’d start with private banks and large NBFCs. Start with after-call summaries and complaint labels, comparing their approved model, Flash and V2. In two weeks, have bank reviewers score 500 redacted cases blind, including wrong tags and suspected fraud. Require at least 50% lower cost against the current frontier setup, no quality loss on agreed slices and zero critical misses in the pilot. Stop on a serious error. Expand into document workflows and private deployment only with measured benefits. Five accounts at ₹2 crore annual recurring revenue reach ₹10 crore. The first pilot has to earn that expansion.
+I’d start with private banks and large NBFCs, on after-call summaries and complaint labels. First, the bank’s QA team agrees the test set and pass marks. Then we run one week of redacted live calls through their approved model, 105B, Flash and V2 in parallel, while production stays unchanged. By the end of week two, the QA team has scored 500 cases blind, including wrong tags and suspected fraud. I need at least 50% lower cost than their current top model, no quality loss on agreed groups, no critical misses and QA sign-off. One workflow then becomes an annual contract, followed by document work and private deployment. Five accounts at ₹2 crore a year reach ₹10 crore.
 
 **8. Quality drops on the most valuable 5% of queries, and users notice first**
 
-Restore the last approved route for that group immediately. Assign an incident owner, tell the bank what is known and agree on an update schedule. Use the logs to identify affected cases, then recheck them with the bank and prioritise customer remediation. Within a week, deliver the cause, corrective actions and applicable credits. Before resuming routing, add the failures to a regression set and get the customer’s sign-off. Monitor that segment separately through daily tests, sampled shadow comparisons and alerts to both teams. Track review time and repeat incidents at the next account review.
+First, stop the damage. Move that group back to the last approved model the same day. Acknowledge the problem within an hour of the bank’s report, name one owner and share the cause within 48 hours. Use the logs to find affected cases, recheck them with the bank and apply any credits owed. Before routing resumes, add the failures to the regular test and get the bank’s sign-off. To catch the next drop first, re-score a sample of these queries every day and alert both teams when this group falls, because an overall average can hide it. Review repeat incidents and human review time with the bank every quarter.
 
-## Notes and assumptions
+## Notes
 
-- The recruiter asked for the model router. I covered its implementation, economics and the listed business questions. The brief gives both a week and 24 hours. I interpreted the four numbers as three monthly costs and the percentage saved against the frontier model.
-- Cursor’s per-request selection and customer modes [[7]](#sources) informed V1. Ramp’s approved models, fallback and spending controls [[8]](#sources) informed the configurable job lists and fallback.
-- I used Claude for earlier versions and Codex for V3, the scoring revisions, evaluation and writing. All customer examples and bank policies are synthetic.
+- **Check my numbers offline, for free:** `python economics.py results/heldout_v3_20261225_030630.jsonl`. All commands, logs and further tests are in [EVIDENCE.md](EVIDENCE.md).
+- The brief gives both a week and 24 hours, and its questions jump from 5 to 7. I kept its numbering.
+- Cursor’s per-request selection [[7]](#sources) informed V1. Ramp’s approved models, fallback and spending controls [[8]](#sources) informed the job lists and backup.
+- I used Claude and Codex to help build, test and write this. A draft from Sarvam’s Indus gave me ideas for the outside price comparison and for questions 3, 7 and 8. All the customer examples and bank policies I wrote are synthetic.
 
 ## Sources
-Read on 24 December 2026.
+
+Read on 24 December 2026 unless noted.
+
 1. [AWS: Bedrock intelligent prompt routing](https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-routing.html)
 2. [OpenRouter: Auto Router](https://openrouter.ai/docs/guides/routing/routers/auto-router) and [pricing](https://openrouter.ai/pricing)
 3. [RBI: Outsourcing of IT Services Directions, 2023](https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12486), sections 16(7) and 16(13)
@@ -186,3 +229,5 @@ Read on 24 December 2026.
 6. [Sarvam: Self-hosted introduction](https://docs.sarvam.ai/api/self-hosted/introduction.md)
 7. [Cursor: Router](https://cursor.com/blog/router)
 8. [Ramp Router](https://router.com) and [FAQ](https://router.com/faq)
+9. [OpenAI: API pricing](https://developers.openai.com/api/docs/pricing), read 26 December 2026. Standard price for requests of up to 272,000 input tokens, and batch price
+10. [Sarvam: Token Factory pricing](https://www.sarvam.ai/token-factory/pricing), read 26 December 2026
