@@ -2,6 +2,8 @@
 
 Sarvam GTM & Strategy take-home · Mukund · December 2026
 
+**Scope:** The email with this assignment asked me to focus only on the model router, which I read as Part 1. I completed Parts 2 and 3 as well, because the pricing and customer questions shaped my recommendation.
+
 ## The short version
 
 **The problem.** A bank sends every request to the most expensive model it has approved. A one-line complaint label is billed like a hard reasoning task.
