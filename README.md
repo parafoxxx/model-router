@@ -196,15 +196,17 @@ It is wrong for live voice agents, where a slower tail breaks the conversation. 
 
 I’d first ask, “When you picked that model, which cheaper ones did you test on your own requests, and what did they get wrong?”
 
-“Keeping the approved model makes sense when a mistake would cost more than the saving. At the example volume, Flash cuts the monthly bill by ₹9,075, and a router adds only a modest saving beyond that. Let’s run both options in parallel on your calls for two weeks, keep production unchanged, and switch only the jobs your reviewers approve.”
+“Keeping the approved model makes sense when a mistake would cost more than the saving. At 10 lakh call summaries a month, moving from GLM 5.3 to Flash would save about ₹2.7 lakh a month at list prices, and a router adds only a modest saving beyond that. Let’s run both options in parallel on your calls for two weeks, keep production unchanged, and switch only the jobs your reviewers approve.”
 
 **5. Where does Sarvam win or lose against OpenRouter, Not Diamond, Martian and hyperscalers?**
 
-I’d compete on mixed-language banking work and deployment inside the bank’s network. The AWS guidance on English optimisation [[1]](#sources) makes a customer-owned Hindi and Hinglish benchmark worth running. Ask the bank to compare regional availability [[2]](#sources), its audit requirements [[3]](#sources) and private deployment options [[4]](#sources). Broad catalogues from hyperscalers [[5]](#sources) and OpenRouter’s pricing make generic routing hard to sell. Independent routers can also question our neutrality because Sarvam sells models. Let the buyer choose eligible models and inspect each decision. I’d invite Not Diamond and Martian into the same benchmark before claiming an accuracy advantage.
+Sarvam wins where a bank needs Indian-language work and control over where its data runs. It has its own Indian-language models and offers private deployment [[4]](#sources), which the bank should check against RBI’s outsourcing rules [[3]](#sources). AWS says its prompt routing is optimised only for English [[1]](#sources). That gives us an opening, not proof, so I’d invite rivals to the same Hindi and Hinglish test.
+
+Sarvam loses on choice and neutrality. OpenRouter and Microsoft offer far more models [[2]](#sources) [[5]](#sources), and OpenRouter adds no fee for automatic routing, so I wouldn’t sell routing alone. We also sell models, so buyers may doubt our advice. I’d let the bank choose the allowed models, see every decision and score the results itself.
 
 **7. One Indian segment, first workload, proof and the path to ₹10 crore**
 
-I’d start with private banks and large NBFCs, on after-call summaries and complaint labels. First, the bank’s QA team agrees the test set and pass marks. Then we run one week of redacted live calls through their approved model, 105B, Flash and V2 in parallel, while production stays unchanged. By the end of week two, the QA team has scored 500 cases blind, including wrong tags and suspected fraud. I need at least 50% lower cost than their current top model, no quality loss on agreed groups, no critical misses and QA sign-off. One workflow then becomes an annual contract, followed by document work and private deployment. Five accounts at ₹2 crore a year reach ₹10 crore.
+I’d start with private banks and large NBFCs, on after-call summaries and complaint labels. First, the bank’s QA team agrees the test set and pass marks. Then we run one week of redacted live calls through their approved model, 105B, Flash and V2 in parallel, while production stays unchanged. By the end of week two, the QA team has scored 500 cases blind, including wrong tags and suspected fraud. I need at least 50% lower cost than their current top model, no quality loss on agreed groups, no critical misses and QA sign-off. One workflow then becomes an annual contract. Summaries alone won’t justify ₹2 crore, so each account must add document work, private capacity and support. Five accounts at ₹2 crore a year reach ₹10 crore.
 
 **8. Quality drops on the most valuable 5% of queries, and users notice first**
 
@@ -219,7 +221,7 @@ First, stop the damage. Move that group back to the last approved model the same
 
 ## Sources
 
-Read on 24 December 2026 unless noted.
+Read on 24 December 2026 unless noted. Sources 1, 2, 4 and 5 were checked again on 27 December.
 
 1. [AWS: Bedrock intelligent prompt routing](https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-routing.html)
 2. [OpenRouter: Auto Router](https://openrouter.ai/docs/guides/routing/routers/auto-router) and [pricing](https://openrouter.ai/pricing)
